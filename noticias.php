@@ -38,7 +38,7 @@ require __DIR__ . '/app/partials/header.php';
           <?php if ($post['cover'] !== ''): ?>
             <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><img class="card-cover" src="<?= e(url($post['cover'])) ?>" alt=""></a>
           <?php else: ?>
-            <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><div class="card-cover placeholder">🚛</div></a>
+            <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><div class="card-cover placeholder"><img src="<?= e(url(setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png')) ?>" alt=""></div></a>
           <?php endif; ?>
           <div class="card-body">
             <time><?= e(format_date($post['published_at'])) ?></time>

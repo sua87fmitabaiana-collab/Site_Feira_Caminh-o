@@ -42,7 +42,7 @@ if (is_file($passwordFile)) {
 
 echo '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Instalação concluída</title></head>'
     . '<body style="font-family:system-ui;max-width:640px;margin:3rem auto;line-height:1.6">'
-    . '<h1>✅ Instalação concluída</h1>'
+    . '<h1>Instalação concluída</h1>'
     . '<p>O site da Feira do Caminhão foi criado com a programação oficial, notícias iniciais e todas as páginas.</p>'
     . ($password !== ''
         ? '<div style="background:#fff7e6;border:1px solid #f5b940;border-radius:10px;padding:1rem 1.4rem">'

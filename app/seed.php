@@ -38,6 +38,8 @@ function seed_default_settings(PDO $db): void
         'kicker_programacao'  => '08 dias de festa',
         'kicker_galeria'      => 'Momentos que ficam',
         'logo_url'            => '',
+        'hero_bg_url'         => '',
+        'prefeitura_logo_url' => '',
         'videos_heading'      => 'Vídeos e entrevistas',
         'videos_subheading'   => 'Entrevistas, coberturas e bastidores da feira',
     ];

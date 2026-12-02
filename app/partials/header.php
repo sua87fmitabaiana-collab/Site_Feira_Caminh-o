@@ -4,8 +4,6 @@
 $active = $active ?? '';
 $page_title = $page_title ?? '';
 $siteLogo = setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png';
-$showPreloader = empty($_SESSION['preloader_shown']);
-$_SESSION['preloader_shown'] = true;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -21,15 +19,23 @@ $_SESSION['preloader_shown'] = true;
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 </head>
 <body>
-<?php if ($showPreloader): ?>
 <div class="preloader" id="preloader" aria-hidden="true">
   <div class="preloader-inner">
-    <img class="preloader-logo" src="<?= e(url($siteLogo)) ?>" alt="">
+    <div class="preloader-emblem">
+      <span class="preloader-ring"></span>
+      <img class="preloader-logo" src="<?= e(url($siteLogo)) ?>" alt="">
+    </div>
+    <p class="preloader-title">Feira do Caminhão · Itabaiana/SE</p>
     <div class="preloader-bar"><span></span></div>
-    <p class="preloader-text">Carregando a maior festa do caminhoneiro do Brasil…</p>
+    <p class="preloader-text">Preparando a estrada…</p>
   </div>
 </div>
-<?php endif; ?>
+<div class="page-loader" id="pageLoader" aria-hidden="true">
+  <div class="page-loader-box">
+    <img src="<?= e(url($siteLogo)) ?>" alt="">
+    <span class="page-loader-bar"></span>
+  </div>
+</div>
 <div class="scroll-progress" id="scrollProgress"></div>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="site-header" id="siteHeader">

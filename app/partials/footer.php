@@ -47,7 +47,7 @@
         <li class="admin-link"><a href="<?= e(url('admin/login.php')) ?>">Área administrativa</a></li>
       </ul>
       <div class="realizacao">
-        <img src="<?= e(url('assets/img/prefeitura.png')) ?>" alt="Prefeitura de Itabaiana">
+        <img src="<?= e(url(setting('prefeitura_logo_url') !== '' ? setting('prefeitura_logo_url') : 'assets/img/prefeitura.png')) ?>" alt="Prefeitura de Itabaiana">
         <small>Realização: Prefeitura Municipal de Itabaiana</small>
       </div>
     </div>

@@ -18,7 +18,7 @@ try {
 
 function check(bool $ok, string $label, string $detail = ''): string
 {
-    $icon = $ok ? '✅' : '❌';
+    $icon = $ok ? '[OK]' : '[X]';
     return '<tr><td>' . $icon . '</td><td><strong>' . e($label) . '</strong></td><td>' . e($detail) . '</td></tr>';
 }
 
@@ -76,18 +76,18 @@ $rows[] = check(true, 'Protocolo', $https ? 'https' : 'http (localhost, ok para 
 </style>
 </head>
 <body>
-<h1>🚛 Diagnóstico da instalação</h1>
+<h1>Diagnóstico da instalação</h1>
 <div class="box">
 <table><?= implode('', $rows) ?></table>
 </div>
 <div class="tip">
-  <strong>Se algo apareceu com ❌:</strong>
+  <strong>Se algo apareceu com [X]:</strong>
   <ul>
     <li><strong>data/ não gravável</strong> → no Windows, clique com o botão direito na pasta <code>feira</code> → Propriedades → desmarque "Somente leitura" (aplicar para subpastas). Se vier de um .zip, extraia de novo sem proteção.</li>
     <li><strong>PHP antigo</strong> → use XAMPP com PHP 8.2+.</li>
     <li><strong>URL base estranha</strong> → a pasta do projeto está em outro lugar; use o endereço indicado acima.</li>
   </ul>
-  Se tudo estiver ✅ e mesmo assim o site não abrir, edite <code>app/config.php</code>, mude <code>DEBUG</code> para <code>true</code>, recarregue a página e me envie o erro exato que aparecer.
+  Se tudo estiver [OK] e mesmo assim o site não abrir, edite <code>app/config.php</code>, mude <code>DEBUG</code> para <code>true</code>, recarregue a página e me envie o erro exato que aparecer.
 </div>
 <p><a href="install.php">← Instalar o site</a> · <a href="index.php">Abrir o site</a> · <a href="admin/login.php">Abrir o painel</a></p>
 </body>

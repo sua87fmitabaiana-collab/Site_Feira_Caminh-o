@@ -1,4 +1,4 @@
-# 🚛 Feira do Caminhão de Itabaiana — Site oficial
+# Feira do Caminhão de Itabaiana — Site oficial
 
 Site completo e editável da **59ª Feira do Caminhão e Festa dos Caminhoneiros** de
 Itabaiana/SE (06 a 13 de junho de 2026), com painel administrativo próprio para

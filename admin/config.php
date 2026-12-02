@@ -51,20 +51,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('admin/config.php');
     }
 
-    if ($action === 'upload_logo') {
+    if ($action === 'upload_imagem') {
+        $campo = (string) ($_POST['campo'] ?? '');
+        $camposPermitidos = ['logo_url' => 'Logotipo', 'hero_bg_url' => 'Imagem do topo', 'prefeitura_logo_url' => 'Selo de realização'];
         try {
-            if (!empty($_POST['remover_logo'])) {
+            if (!isset($camposPermitidos[$campo])) {
+                flash_set('erro', 'Imagem inválida.');
+            } elseif (!empty($_POST['remover'])) {
                 $upd = db()->prepare('UPDATE settings SET value = :value WHERE key = :key');
-                $upd->execute([':value' => '', ':key' => 'logo_url']);
-                flash_set('ok', 'Logotipo padrão restaurado.');
-            } elseif (($_FILES['logo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                $upd->execute([':value' => '', ':key' => $campo]);
+                flash_set('ok', $camposPermitidos[$campo] . ': imagem padrão restaurada.');
+            } elseif (($_FILES['imagem']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
                 flash_set('erro', 'Escolha um arquivo de imagem primeiro.');
             } else {
-                $path = handle_image_upload($_FILES['logo']);
+                $path = handle_image_upload($_FILES['imagem']);
                 $upd = db()->prepare('INSERT INTO settings (key, value) VALUES (:key, :value)
                                       ON CONFLICT(key) DO UPDATE SET value = :value');
-                $upd->execute([':key' => 'logo_url', ':value' => $path]);
-                flash_set('ok', 'Logotipo atualizado com sucesso.');
+                $upd->execute([':key' => $campo, ':value' => $path]);
+                flash_set('ok', $camposPermitidos[$campo] . ' atualizado com sucesso.');
             }
         } catch (RuntimeException $e) {
             flash_set('erro', $e->getMessage());
@@ -113,20 +117,38 @@ require __DIR__ . '/inc/header.php';
 
 <div class="admin-cols">
   <section class="panel">
-    <h2>Logotipo do site</h2>
-    <p class="muted">Usado no topo, no rodapé, no carregamento e no ícone da aba do navegador. PNG com fundo transparente fica melhor.</p>
-    <p class="current-logo"><img src="<?= e(url(setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png')) ?>" alt="" style="height:56px"></p>
-    <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>" enctype="multipart/form-data">
-      <?= csrf_field() ?>
-      <input type="hidden" name="acao" value="upload_logo">
-      <label>Nova imagem do logotipo
-        <input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/gif">
-      </label>
-      <div class="inline-form">
-        <button class="btn primary" type="submit">Enviar logotipo</button>
-        <button class="btn ghost" type="submit" name="remover_logo" value="1">Restaurar padrão</button>
+    <h2>Logotipos e imagens do site</h2>
+    <?php
+    $imagens = [
+        'logo_url'            => ['titulo' => 'Logotipo da feira', 'descricao' => 'Usado no topo, rodapé, carregamento, painel e ícone da aba. PNG com fundo transparente fica melhor.', 'padrao' => 'assets/img/logo-feira.png'],
+        'hero_bg_url'         => ['titulo' => 'Imagem de fundo da página inicial', 'descricao' => 'Foto grande atrás do título principal. Use uma foto na horizontal (1600×900 ou similar).', 'padrao' => 'assets/img/hero-feira.jpg'],
+        'prefeitura_logo_url' => ['titulo' => 'Selo de realização (rodapé)', 'descricao' => 'Brasão ou selo da Prefeitura exibido no rodapé.', 'padrao' => 'assets/img/prefeitura.png'],
+    ];
+    foreach ($imagens as $campo => $info):
+        $atual = setting($campo) !== '' ? setting($campo) : $info['padrao'];
+    ?>
+    <div class="image-manage">
+      <div class="image-preview"><img src="<?= e(url($atual)) ?>" alt=""></div>
+      <div class="image-fields">
+        <h3><?= e($info['titulo']) ?></h3>
+        <p class="muted small"><?= e($info['descricao']) ?></p>
+        <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>" enctype="multipart/form-data">
+          <?= csrf_field() ?>
+          <input type="hidden" name="acao" value="upload_imagem">
+          <input type="hidden" name="campo" value="<?= e($campo) ?>">
+          <label class="small">Trocar imagem
+            <input type="file" name="imagem" accept="image/png,image/jpeg,image/webp,image/gif">
+          </label>
+          <div class="inline-form">
+            <button class="btn small primary" type="submit">Salvar</button>
+            <button class="btn small ghost" type="submit" name="remover" value="1">Restaurar padrão</button>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
+    <hr>
+    <?php endforeach; ?>
+    <p class="muted small">Após trocar uma imagem, recarregue o site com Ctrl+F5 para ver a versão nova.</p>
   </section>
 
   <section class="panel">

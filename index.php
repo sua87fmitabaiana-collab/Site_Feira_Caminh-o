@@ -22,7 +22,7 @@ if (preg_match('/(\\d{4})/', setting('edition'), $m)) {
 require __DIR__ . '/app/partials/header.php';
 ?>
 
-<section class="hero">
+<section class="hero"<?= setting('hero_bg_url') !== '' ? ' style="background-image: url(' . e(url(setting('hero_bg_url'))) . ')"' : '' ?>>
   <div class="hero-overlay">
     <div class="container hero-grid">
       <div class="hero-text reveal">
@@ -38,7 +38,7 @@ require __DIR__ . '/app/partials/header.php';
         </div>
       </div>
       <div class="hero-logo reveal delay-2">
-        <img src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="Logo oficial da Feira do Caminhão de Itabaiana">
+        <img src="<?= e(url(setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png')) ?>" alt="Logo oficial da Feira do Caminhão de Itabaiana">
       </div>
     </div>
   </div>
@@ -93,7 +93,7 @@ require __DIR__ . '/app/partials/header.php';
         <?php if ($post['cover'] !== ''): ?>
           <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><img class="card-cover" src="<?= e(url($post['cover'])) ?>" alt=""></a>
         <?php else: ?>
-          <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><div class="card-cover placeholder"><img src="<?= e(url('assets/img/hero-feira.jpg')) ?>" alt=""></div></a>
+          <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><div class="card-cover placeholder"><img src="<?= e(url(setting('hero_bg_url') !== '' ? setting('hero_bg_url') : 'assets/img/hero-feira.jpg')) ?>" alt=""></div></a>
         <?php endif; ?>
         <div class="card-body">
           <time><?= e(format_date($post['published_at'])) ?></time>

@@ -31,7 +31,7 @@ $isEditor = current_admin_role() !== 'admin';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($admin_title) ?> · Painel · <?= e(setting('site_title')) ?></title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/png" href="<?= e(url('assets/img/logo-feira.png')) ?>">
+<link rel="icon" type="image/png" href="<?= e(url(setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png')) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
@@ -43,7 +43,7 @@ $isEditor = current_admin_role() !== 'admin';
 <div class="admin-shell">
   <aside class="admin-side">
     <div class="admin-brand">
-      <img src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="">
+      <img src="<?= e(url(setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png')) ?>" alt="">
       <strong>Painel · Feira do Caminhão</strong>
     </div>
     <nav>

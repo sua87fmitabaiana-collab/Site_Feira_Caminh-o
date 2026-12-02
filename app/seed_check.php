@@ -74,7 +74,7 @@ try {
     header('Content-Type: text/html; charset=UTF-8');
     echo '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Erro na instalação</title></head>'
         . '<body style="font-family:system-ui;max-width:640px;margin:3rem auto;line-height:1.7;color:#16222f">'
-        . '<h1>🚛 O site precisa de um ajuste</h1>'
+        . '<h1>O site precisa de um ajuste</h1>'
         . '<p>Não foi possível preparar o banco de dados:</p>'
         . '<p style="background:#f6f8fa;border:1px solid #dde4ec;border-radius:10px;padding:1rem">'
         . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</p>'

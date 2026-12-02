@@ -1,21 +1,52 @@
 (function () {
   'use strict';
 
-  /* Tela de carregamento animada */
+  /* Tela de carregamento ao abrir/recarregar a página */
   var preloader = document.getElementById('preloader');
   if (preloader) {
+    var preloaderHidden = false;
     var hidePreloader = function () {
+      if (preloaderHidden) { return; }
+      preloaderHidden = true;
       preloader.classList.add('done');
       window.setTimeout(function () {
         if (preloader.parentNode) { preloader.parentNode.removeChild(preloader); }
-      }, 600);
+      }, 650);
     };
     if (document.readyState === 'complete') {
-      window.setTimeout(hidePreloader, 400);
+      window.setTimeout(hidePreloader, 350);
     } else {
-      window.addEventListener('load', function () { window.setTimeout(hidePreloader, 400); });
+      window.addEventListener('load', function () { window.setTimeout(hidePreloader, 350); });
       window.setTimeout(hidePreloader, 3000);
     }
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) { hidePreloader(); }
+    });
+  }
+
+  /* Carregamento ao clicar no menu / links internos */
+  var pageLoader = document.getElementById('pageLoader');
+  if (pageLoader) {
+    var hidePageLoader = function () { pageLoader.classList.remove('active'); };
+    window.addEventListener('pageshow', hidePageLoader);
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0) { return; }
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+      var target = event.target;
+      while (target && target !== document && target.nodeType === 1) {
+        if (target.tagName === 'A') { break; }
+        target = target.parentNode;
+      }
+      if (!target || target === document || target.tagName !== 'A') { return; }
+      var link = target;
+      var href = link.getAttribute('href') || '';
+      if (href === '' || href.charAt(0) === '#') { return; }
+      if (link.target === '_blank' || link.hasAttribute('download')) { return; }
+      if (link.classList.contains('lightbox')) { return; }
+      if (window.location.origin && link.origin !== window.location.origin) { return; }
+      if (/\.(jpg|jpeg|png|webp|gif|pdf|zip|rar|mp4)(\?|#|$)/i.test(href)) { return; }
+      pageLoader.classList.add('active');
+    }, true);
   }
 
   /* Vídeos: clicar na capa troca pelo player incorporado */
