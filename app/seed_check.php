@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 /*
  * Garante que o site está instalado e com a estrutura completa.
- * Se o banco não existir OU faltarem tabelas (instalação interrompida),
- * recria/repara automaticamente e gera senha provisória para o painel em
- * data/admin-senha.txt (pasta protegida — troque a senha no painel depois).
+ * Executa automaticamente ao ser incluído por qualquer página:
+ * se o banco não existir ou faltarem tabelas, recria/repara sozinho
+ * e gera senha provisória para o painel em data/admin-senha.txt.
  */
 
 require_once __DIR__ . '/seed.php';
@@ -48,12 +48,11 @@ function ensure_installed(): void
     $db = db();
     $missing = missing_schema_tables($db);
 
-    if (missing_schema_tables($db) !== []) {
+    if ($missing !== []) {
         seed_database($db);
         $missing = missing_schema_tables($db);
         if ($missing !== []) {
-            http_response_code(500);
-            exit('Erro na instalação: não foi possível criar as tabelas do banco ('
+            throw new RuntimeException('Não foi possível criar as tabelas do banco ('
                 . implode(', ', $missing) . '). Verifique se a pasta data/ tem permissão de escrita.');
         }
     }
@@ -62,4 +61,29 @@ function ensure_installed(): void
 
     /* Consolidar o banco em arquivo único (evita depender dos arquivos -wal/-shm). */
     $db->exec('PRAGMA wal_checkpoint(TRUNCATE)');
+}
+
+/* Executa automaticamente em qualquer página que incluir este arquivo. */
+try {
+    ensure_installed();
+} catch (Throwable $e) {
+    if (DEBUG) {
+        throw $e;
+    }
+    http_response_code(500);
+    header('Content-Type: text/html; charset=UTF-8');
+    echo '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Erro na instalação</title></head>'
+        . '<body style="font-family:system-ui;max-width:640px;margin:3rem auto;line-height:1.7;color:#16222f">'
+        . '<h1>🚛 O site precisa de um ajuste</h1>'
+        . '<p>Não foi possível preparar o banco de dados:</p>'
+        . '<p style="background:#f6f8fa;border:1px solid #dde4ec;border-radius:10px;padding:1rem">'
+        . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</p>'
+        . '<p><strong>Causa mais comum:</strong> a pasta <code>data/</code> está sem permissão de escrita.</p>'
+        . '<ul><li>No XAMPP (Windows): botão direito na pasta <code>feira</code> → Propriedades → desmarque '
+        . '"Somente leitura" → Aplicar em subpastas.</li>'
+        . '<li>Na hospedagem: confirme permissão 755 na pasta do site e 775 em <code>data/</code>.</li></ul>'
+        . '<p>Para ver o erro técnico completo, edite <code>app/config.php</code> e mude '
+        . '<code>DEBUG</code> para <code>true</code>.</p>'
+        . '</body></html>';
+    exit;
 }
