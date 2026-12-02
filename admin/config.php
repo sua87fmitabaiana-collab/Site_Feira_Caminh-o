@@ -148,10 +148,10 @@ require __DIR__ . '/inc/header.php';
     <h2>Logotipos e imagens do site</h2>
     <?php
     $imagens = [
-        'logo_url'            => ['titulo' => 'Logotipo da feira', 'descricao' => 'Usado no topo, rodapé, carregamento, painel e ícone da aba. PNG com fundo transparente fica melhor.', 'padrao' => 'assets/img/logo-feira.png'],
-        'hero_bg_url'         => ['titulo' => 'Imagem de fundo da página inicial', 'descricao' => 'Foto grande atrás do título principal. Use uma foto na horizontal (1600×900 ou similar).', 'padrao' => 'assets/img/hero-feira.jpg'],
-        'prefeitura_logo_url' => ['titulo' => 'Selo de realização (rodapé)', 'descricao' => 'Imagem usada quando um realizador da lista não tem logo própria.', 'padrao' => 'assets/img/prefeitura.png'],
-        'footer_bg_url'       => ['titulo' => 'Imagem de fundo do rodapé (overlay)', 'descricao' => 'Foto exibida suavemente atrás do rodapé. Deixe o padrão para rodapé liso.', 'padrao' => ''],
+        'logo_url'            => ['titulo' => 'Logotipo da feira', 'descricao' => 'Usado no topo, rodapé, carregamento, painel e ícone da aba.', 'formato' => 'PNG com fundo transparente, largura recomendada de 800px (altura livre, de preferência proporcional). Até 8 MB.', 'padrao' => 'assets/img/logo-feira.png'],
+        'hero_bg_url'         => ['titulo' => 'Imagem de fundo da página inicial', 'descricao' => 'Foto grande atrás do título principal.', 'formato' => 'JPG ou PNG na horizontal, tamanho recomendado 1920×1080 (aceita também 1600×900). Até 8 MB.', 'padrao' => 'assets/img/hero-feira.jpg'],
+        'prefeitura_logo_url' => ['titulo' => 'Selo de realização (rodapé)', 'descricao' => 'Imagem usada quando um realizador da lista não tem logo própria.', 'formato' => 'PNG (fundo transparente é o ideal) ou JPG, altura recomendada de 200px, largura até 500px. Até 8 MB.', 'padrao' => 'assets/img/prefeitura.png'],
+        'footer_bg_url'       => ['titulo' => 'Imagem de fundo do rodapé (overlay)', 'descricao' => 'Foto exibida suavemente atrás do rodapé. Deixe o padrão para rodapé liso.', 'formato' => 'JPG na horizontal, tamanho recomendado 1600×600 (aceita também 1920×720). Até 8 MB.', 'padrao' => ''],
     ];
     foreach ($imagens as $campo => $info):
         $atual = setting($campo) !== '' ? setting($campo) : $info['padrao'];
@@ -161,6 +161,7 @@ require __DIR__ . '/inc/header.php';
       <div class="image-fields">
         <h3><?= e($info['titulo']) ?></h3>
         <p class="muted small"><?= e($info['descricao']) ?></p>
+        <p class="hint"><?= e($info['formato']) ?></p>
         <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>" enctype="multipart/form-data">
           <?= csrf_field() ?>
           <input type="hidden" name="acao" value="upload_imagem">
@@ -177,7 +178,7 @@ require __DIR__ . '/inc/header.php';
     </div>
     <hr>
     <?php endforeach; ?>
-    <p class="muted small">Após trocar uma imagem, recarregue o site com Ctrl+F5 para ver a versão nova.</p>
+    <p class="muted small">Formatos aceitos em todos os campos: JPG, PNG, WebP ou GIF, com até 8 MB. Após trocar uma imagem, recarregue o site com Ctrl+F5 para ver a versão nova.</p>
   </section>
 
   <section class="panel">

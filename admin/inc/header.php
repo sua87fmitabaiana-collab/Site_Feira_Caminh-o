@@ -47,6 +47,7 @@ $isEditor = current_admin_role() !== 'admin';
       <strong>Painel · Feira do Caminhão</strong>
     </div>
     <nav>
+      <span class="nav-group">Conteúdo</span>
       <a href="<?= e(url('admin/index.php')) ?>" <?= $active === 'dashboard' ? 'class="active"' : '' ?>><?= $icon($icons['dashboard']) ?><span>Visão geral</span></a>
       <a href="<?= e(url('admin/posts.php')) ?>" <?= $active === 'posts' ? 'class="active"' : '' ?>><?= $icon($icons['posts']) ?><span>Notícias</span></a>
       <a href="<?= e(url('admin/galeria.php')) ?>" <?= $active === 'galeria' ? 'class="active"' : '' ?>><?= $icon($icons['galeria']) ?><span>Galeria</span></a>
@@ -55,6 +56,7 @@ $isEditor = current_admin_role() !== 'admin';
       <a href="<?= e(url('admin/expositores.php')) ?>" <?= $active === 'expositores' ? 'class="active"' : '' ?>><?= $icon($icons['expositores']) ?><span>Expositores</span></a>
       <a href="<?= e(url('admin/mensagens.php')) ?>" <?= $active === 'mensagens' ? 'class="active"' : '' ?>><?= $icon($icons['mensagens']) ?><span>Mensagens</span></a>
       <?php if (!$isEditor): ?>
+      <span class="nav-group">Gestão</span>
       <a href="<?= e(url('admin/users.php')) ?>" <?= $active === 'usuarios' ? 'class="active"' : '' ?>><?= $icon($icons['usuarios']) ?><span>Usuários</span></a>
       <a href="<?= e(url('admin/config.php')) ?>" <?= $active === 'config' ? 'class="active"' : '' ?>><?= $icon($icons['config']) ?><span>Configurações</span></a>
       <?php endif; ?>

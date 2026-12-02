@@ -227,3 +227,9 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.6rem 0; }
 .check-line { display: flex !important; align-items: center; gap: .55rem; flex-direction: row !important; }
 .check-line input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--green); }
 .image-manage + hr + .image-manage { margin-top: 0; }
+
+/* ---------- Grupos do menu e dicas de imagem ---------- */
+.nav-group { color: rgba(255,255,255,.45); display: block; font-size: .68rem; letter-spacing: .14em; padding: .9rem .85rem .25rem; text-transform: uppercase; }
+.admin-side nav hr { margin: .5rem 0; }
+.hint { color: var(--muted); font-size: .8rem; line-height: 1.45; margin: .15rem 0 .5rem; }
+.image-fields .hint::before { content: 'Formato recomendado: '; font-weight: 600; }

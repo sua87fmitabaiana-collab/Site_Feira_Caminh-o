@@ -20,22 +20,14 @@ $siteLogo = setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-
 </head>
 <body>
 <div class="preloader" id="preloader" aria-hidden="true">
-  <svg class="preloader-network" viewBox="0 0 400 220" aria-hidden="true">
-    <line x1="40" y1="40" x2="200" y2="110"/><line x1="200" y1="110" x2="360" y2="40"/>
-    <line x1="200" y1="110" x2="120" y2="190"/><line x1="200" y1="110" x2="310" y2="180"/>
-    <line x1="40" y1="40" x2="120" y2="190"/><line x1="360" y1="40" x2="310" y2="180"/>
-    <circle cx="40" cy="40" r="4"/><circle cx="200" cy="110" r="6"/><circle cx="360" cy="40" r="4"/>
-    <circle cx="120" cy="190" r="4"/><circle cx="310" cy="180" r="4"/>
-  </svg>
   <div class="preloader-inner">
-    <div class="preloader-emblem">
-      <span class="preloader-ring"></span>
-      <img class="preloader-logo" src="<?= e(url($siteLogo)) ?>" alt="">
-    </div>
-    <p class="preloader-title">Feira do Caminhão · Itabaiana/SE</p>
+    <img class="preloader-logo" src="<?= e(url($siteLogo)) ?>" alt="">
+    <span class="preloader-line"></span>
+    <p class="preloader-title">Feira do Caminhão</p>
+    <p class="preloader-sub">Itabaiana · Sergipe</p>
     <div class="preloader-bar"><span></span></div>
-    <p class="preloader-text">Preparando a estrada…</p>
   </div>
+  <img class="preloader-ornament" src="<?= e(url('assets/img/ornament.png')) ?>" alt="">
 </div>
 <div class="page-loader" id="pageLoader" aria-hidden="true">
   <div class="page-loader-box">
