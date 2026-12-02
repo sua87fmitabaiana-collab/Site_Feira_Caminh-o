@@ -35,7 +35,7 @@ function db_schema_statements(): array
             id            INTEGER PRIMARY KEY AUTOINCREMENT,
             username      TEXT NOT NULL UNIQUE,
             password_hash TEXT NOT NULL,
-            created_at    TEXT NOT NULL DEFAULT (datetime("now", "localtime"))
+            created_at    TEXT NOT NULL DEFAULT (datetime(\'now\', \'localtime\'))
         )',
         'CREATE TABLE IF NOT EXISTS posts (
             id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -47,14 +47,14 @@ function db_schema_statements(): array
             source_label TEXT NOT NULL DEFAULT "",
             source_url   TEXT NOT NULL DEFAULT "",
             status       TEXT NOT NULL DEFAULT "publicado",
-            published_at TEXT NOT NULL DEFAULT (datetime("now", "localtime")),
-            created_at   TEXT NOT NULL DEFAULT (datetime("now", "localtime"))
+            published_at TEXT NOT NULL DEFAULT (datetime(\'now\', \'localtime\')),
+            created_at   TEXT NOT NULL DEFAULT (datetime(\'now\', \'localtime\'))
         )',
         'CREATE TABLE IF NOT EXISTS gallery (
             id         INTEGER PRIMARY KEY AUTOINCREMENT,
             filename   TEXT NOT NULL,
             caption    TEXT NOT NULL DEFAULT "",
-            created_at TEXT NOT NULL DEFAULT (datetime("now", "localtime"))
+            created_at TEXT NOT NULL DEFAULT (datetime(\'now\', \'localtime\'))
         )',
         'CREATE TABLE IF NOT EXISTS program_days (
             id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -86,7 +86,7 @@ function db_schema_statements(): array
             subject    TEXT NOT NULL DEFAULT "",
             message    TEXT NOT NULL,
             is_read    INTEGER NOT NULL DEFAULT 0,
-            created_at TEXT NOT NULL DEFAULT (datetime("now", "localtime"))
+            created_at TEXT NOT NULL DEFAULT (datetime(\'now\', \'localtime\'))
         )',
         'CREATE TABLE IF NOT EXISTS login_attempts (
             id           INTEGER PRIMARY KEY AUTOINCREMENT,

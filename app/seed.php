@@ -12,7 +12,7 @@ function expected_schema_tables(): array
 function missing_schema_tables(PDO $db): array
 {
     $expected = expected_schema_tables();
-    $existing = $db->query('SELECT name FROM sqlite_master WHERE type = "table"')->fetchAll(PDO::FETCH_COLUMN);
+    $existing = $db->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fetchAll(PDO::FETCH_COLUMN);
     return array_values(array_diff($expected, $existing));
 }
 
@@ -144,7 +144,7 @@ function seed_database(PDO $db): void
             ],
         ];
         $insPost = $db->prepare('INSERT INTO posts (title, slug, excerpt, content, source_label, source_url, status, published_at)
-                                 VALUES (:title, :slug, :excerpt, :content, :slabel, :surl, "publicado", :published)');
+                                 VALUES (:title, :slug, :excerpt, :content, :slabel, :surl, \'publicado\', :published)');
         foreach ($posts as $post) {
             $insPost->execute([
                 ':title' => $post['title'],
