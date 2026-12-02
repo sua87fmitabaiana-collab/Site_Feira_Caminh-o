@@ -19,7 +19,10 @@ $icons = [
     'config' => '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
     'site' => '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
     'sair' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+    'videos' => '<polygon points="5 3 19 12 5 21 5 3"/>',
+    'usuarios' => '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
 ];
+$isEditor = current_admin_role() !== 'admin';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -47,10 +50,14 @@ $icons = [
       <a href="<?= e(url('admin/index.php')) ?>" <?= $active === 'dashboard' ? 'class="active"' : '' ?>><?= $icon($icons['dashboard']) ?><span>Visão geral</span></a>
       <a href="<?= e(url('admin/posts.php')) ?>" <?= $active === 'posts' ? 'class="active"' : '' ?>><?= $icon($icons['posts']) ?><span>Notícias</span></a>
       <a href="<?= e(url('admin/galeria.php')) ?>" <?= $active === 'galeria' ? 'class="active"' : '' ?>><?= $icon($icons['galeria']) ?><span>Galeria</span></a>
+      <a href="<?= e(url('admin/videos.php')) ?>" <?= $active === 'videos' ? 'class="active"' : '' ?>><?= $icon($icons['videos']) ?><span>Vídeos</span></a>
       <a href="<?= e(url('admin/programacao.php')) ?>" <?= $active === 'programacao' ? 'class="active"' : '' ?>><?= $icon($icons['programacao']) ?><span>Programação</span></a>
       <a href="<?= e(url('admin/expositores.php')) ?>" <?= $active === 'expositores' ? 'class="active"' : '' ?>><?= $icon($icons['expositores']) ?><span>Expositores</span></a>
       <a href="<?= e(url('admin/mensagens.php')) ?>" <?= $active === 'mensagens' ? 'class="active"' : '' ?>><?= $icon($icons['mensagens']) ?><span>Mensagens</span></a>
+      <?php if (!$isEditor): ?>
+      <a href="<?= e(url('admin/users.php')) ?>" <?= $active === 'usuarios' ? 'class="active"' : '' ?>><?= $icon($icons['usuarios']) ?><span>Usuários</span></a>
       <a href="<?= e(url('admin/config.php')) ?>" <?= $active === 'config' ? 'class="active"' : '' ?>><?= $icon($icons['config']) ?><span>Configurações</span></a>
+      <?php endif; ?>
       <hr>
       <a href="<?= e(url('index.php')) ?>" target="_blank"><?= $icon($icons['site']) ?><span>Ver o site ↗</span></a>
       <a href="<?= e(url('admin/logout.php')) ?>"><?= $icon($icons['sair']) ?><span>Sair</span></a>

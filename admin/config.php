@@ -3,25 +3,33 @@ require_once dirname(__DIR__) . '/app/bootstrap.php';
 require_once dirname(__DIR__) . '/app/seed_check.php';
 require_once dirname(__DIR__) . '/app/uploads.php';
 
-require_admin();
+require_role('admin');
 
 $admin_title = 'Configurações';
 $active = 'config';
 
 $textSettings = [
-    'site_title'       => 'Nome do site',
-    'site_tagline'     => 'Frase de destaque (topo)',
-    'edition'          => 'Edição do evento',
-    'event_dates'      => 'Datas do evento',
-    'fair_dates'       => 'Datas e local da feira',
-    'contact_phone'    => 'Telefone',
-    'contact_whatsapp' => 'WhatsApp (só números, com DDI e DDD — ex.: 5579999999999)',
-    'contact_email'    => 'E-mail de contato',
-    'contact_address'  => 'Endereço',
-    'facebook_url'     => 'Link do Facebook',
-    'instagram_url'    => 'Link do Instagram',
-    'youtube_url'      => 'Link do YouTube',
-    'footer_note'      => 'Nota do rodapé',
+    'site_title'         => 'Nome do site',
+    'site_tagline'       => 'Frase de destaque (topo)',
+    'edition'            => 'Edição do evento',
+    'hero_title'         => 'Título principal da página inicial (parte 1)',
+    'hero_title_accent'  => 'Título principal da página inicial (parte dourada)',
+    'kicker_noticias'    => 'Selo da seção Notícias',
+    'kicker_feira'       => 'Selo da seção A Feira',
+    'kicker_programacao' => 'Selo da seção Programação',
+    'kicker_galeria'     => 'Selo da seção Galeria',
+    'videos_heading'     => 'Título da página de vídeos',
+    'videos_subheading'  => 'Subtítulo da página de vídeos',
+    'event_dates'        => 'Datas do evento',
+    'fair_dates'         => 'Datas e local da feira',
+    'contact_phone'      => 'Telefone',
+    'contact_whatsapp'   => 'WhatsApp (só números, com DDI e DDD — ex.: 5579999999999)',
+    'contact_email'      => 'E-mail de contato',
+    'contact_address'    => 'Endereço',
+    'facebook_url'       => 'Link do Facebook',
+    'instagram_url'      => 'Link do Instagram',
+    'youtube_url'        => 'Link do YouTube',
+    'footer_note'        => 'Nota do rodapé',
 ];
 $textareaSettings = [
     'about_text'     => 'Sobre a feira (parágrafos separados por linha em branco)',
@@ -40,6 +48,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $upd->execute([':key' => $key, ':value' => mb_substr($value, 0, 5000)]);
         }
         flash_set('ok', 'Configurações salvas.');
+        redirect('admin/config.php');
+    }
+
+    if ($action === 'upload_logo') {
+        try {
+            if (!empty($_POST['remover_logo'])) {
+                $upd = db()->prepare('UPDATE settings SET value = :value WHERE key = :key');
+                $upd->execute([':value' => '', ':key' => 'logo_url']);
+                flash_set('ok', 'Logotipo padrão restaurado.');
+            } elseif (($_FILES['logo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                flash_set('erro', 'Escolha um arquivo de imagem primeiro.');
+            } else {
+                $path = handle_image_upload($_FILES['logo']);
+                $upd = db()->prepare('INSERT INTO settings (key, value) VALUES (:key, :value)
+                                      ON CONFLICT(key) DO UPDATE SET value = :value');
+                $upd->execute([':key' => 'logo_url', ':value' => $path]);
+                flash_set('ok', 'Logotipo atualizado com sucesso.');
+            }
+        } catch (RuntimeException $e) {
+            flash_set('erro', $e->getMessage());
+        }
         redirect('admin/config.php');
     }
 
@@ -83,6 +112,23 @@ require __DIR__ . '/inc/header.php';
 </div>
 
 <div class="admin-cols">
+  <section class="panel">
+    <h2>Logotipo do site</h2>
+    <p class="muted">Usado no topo, no rodapé, no carregamento e no ícone da aba do navegador. PNG com fundo transparente fica melhor.</p>
+    <p class="current-logo"><img src="<?= e(url(setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png')) ?>" alt="" style="height:56px"></p>
+    <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>" enctype="multipart/form-data">
+      <?= csrf_field() ?>
+      <input type="hidden" name="acao" value="upload_logo">
+      <label>Nova imagem do logotipo
+        <input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/gif">
+      </label>
+      <div class="inline-form">
+        <button class="btn primary" type="submit">Enviar logotipo</button>
+        <button class="btn ghost" type="submit" name="remover_logo" value="1">Restaurar padrão</button>
+      </div>
+    </form>
+  </section>
+
   <section class="panel">
     <h2>Dados do site e do evento</h2>
     <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>">

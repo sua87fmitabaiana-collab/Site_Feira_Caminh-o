@@ -52,7 +52,8 @@ function auth_login(string $username, string $password): bool
 
     session_regenerate_id(true);
     $_SESSION['admin_id'] = (int) $user['id'];
-    $_SESSION['admin_name'] = $user['username'];
+    $_SESSION['admin_name'] = ($user['name'] ?? '') !== '' ? $user['name'] : $user['username'];
+    $_SESSION['admin_role'] = ($user['role'] ?? '') !== '' ? $user['role'] : 'admin';
     $_SESSION['admin_last_seen'] = time();
     attempts_register_clear($ip);
 
@@ -96,7 +97,22 @@ function require_admin(): void
     }
 }
 
+function require_role(string $role): void
+{
+    require_admin();
+    if (current_admin_role() !== $role) {
+        flash_set('erro', 'Apenas administradores podem acessar esta área.');
+        redirect('admin/index.php');
+    }
+}
+
 function current_admin_name(): string
 {
     return (string) ($_SESSION['admin_name'] ?? '');
+}
+
+function current_admin_role(): string
+{
+    $role = (string) ($_SESSION['admin_role'] ?? '');
+    return $role !== '' ? $role : 'admin';
 }

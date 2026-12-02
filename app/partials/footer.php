@@ -3,7 +3,7 @@
   <img class="footer-ornament" src="<?= e(url('assets/img/ornament.png')) ?>" alt="" aria-hidden="true">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <img class="footer-logo" src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="<?= e(setting('site_title')) ?>">
+      <img class="footer-logo" src="<?= e(url(setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png')) ?>" alt="<?= e(setting('site_title')) ?>">
       <p><?= e(setting('footer_note')) ?></p>
       <p class="muted"><?= e(setting('edition')) ?> · <?= e(setting('event_dates')) ?></p>
     </div>
@@ -13,6 +13,7 @@
         <li><a href="<?= e(url('programacao.php')) ?>">Programação</a></li>
         <li><a href="<?= e(url('noticias.php')) ?>">Notícias</a></li>
         <li><a href="<?= e(url('galeria.php')) ?>">Galeria de fotos</a></li>
+        <li><a href="<?= e(url('videos.php')) ?>">Vídeos e entrevistas</a></li>
         <li><a href="<?= e(url('exposicao.php')) ?>">Exposição</a></li>
         <li><a href="<?= e(url('contato.php')) ?>">Contato</a></li>
       </ul>

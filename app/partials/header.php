@@ -3,6 +3,9 @@
 /** @var string $active */
 $active = $active ?? '';
 $page_title = $page_title ?? '';
+$siteLogo = setting('logo_url') !== '' ? setting('logo_url') : 'assets/img/logo-feira.png';
+$showPreloader = empty($_SESSION['preloader_shown']);
+$_SESSION['preloader_shown'] = true;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -11,19 +14,28 @@ $page_title = $page_title ?? '';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($page_title !== '' ? $page_title . ' · ' : '') ?><?= e(setting('site_title')) ?></title>
 <meta name="description" content="<?= e(setting('edition')) ?> — <?= e(setting('event_dates')) ?>, em Itabaiana/SE. <?= e(setting('site_tagline')) ?>.">
-<link rel="icon" type="image/png" href="<?= e(url('assets/img/logo-feira.png')) ?>">
+<link rel="icon" type="image/png" href="<?= e(url($siteLogo)) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 </head>
 <body>
+<?php if ($showPreloader): ?>
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <img class="preloader-logo" src="<?= e(url($siteLogo)) ?>" alt="">
+    <div class="preloader-bar"><span></span></div>
+    <p class="preloader-text">Carregando a maior festa do caminhoneiro do Brasil…</p>
+  </div>
+</div>
+<?php endif; ?>
 <div class="scroll-progress" id="scrollProgress"></div>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a class="brand" href="<?= e(url('index.php')) ?>">
-      <img class="brand-logo" src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="<?= e(setting('site_title')) ?>">
+      <img class="brand-logo" src="<?= e(url($siteLogo)) ?>" alt="<?= e(setting('site_title')) ?>">
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -33,6 +45,7 @@ $page_title = $page_title ?? '';
       <a href="<?= e(url('programacao.php')) ?>" <?= $active === 'programacao' ? 'class="active"' : '' ?>>Programação</a>
       <a href="<?= e(url('noticias.php')) ?>" <?= $active === 'noticias' ? 'class="active"' : '' ?>>Notícias</a>
       <a href="<?= e(url('galeria.php')) ?>" <?= $active === 'galeria' ? 'class="active"' : '' ?>>Galeria</a>
+      <a href="<?= e(url('videos.php')) ?>" <?= $active === 'videos' ? 'class="active"' : '' ?>>Vídeos</a>
       <a href="<?= e(url('exposicao.php')) ?>" <?= $active === 'exposicao' ? 'class="active"' : '' ?>>Exposição</a>
       <a href="<?= e(url('contato.php')) ?>" <?= $active === 'contato' ? 'class="active"' : '' ?>>Contato</a>
       <a class="nav-cta" href="<?= e(url('exposicao.php')) ?>">Seja um expositor</a>

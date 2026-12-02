@@ -54,7 +54,7 @@
 .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
 
 /* ---------- Cartões de estatística ---------- */
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.6rem 0 2.2rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin: 1.6rem 0 2.2rem; }
 .stat {
   background: #fff; border: 1px solid var(--border); border-radius: 16px;
   padding: 1.3rem 1rem; text-align: center; color: var(--text);
@@ -217,3 +217,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.6rem 0; }
   .photo-manager { grid-template-columns: repeat(2, 1fr); }
   .form-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Vídeos no painel ---------- */
+.video-admin-row { display: flex; align-items: center; gap: .8rem; }
+.video-admin-row img { border-radius: 6px; flex: 0 0 90px; }
+.current-logo img { height: 56px; width: auto; }

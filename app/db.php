@@ -94,6 +94,15 @@ function db_schema_statements(): array
             username     TEXT NOT NULL DEFAULT "",
             attempted_at INTEGER NOT NULL
         )',
+        'CREATE TABLE IF NOT EXISTS videos (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            title       TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT "",
+            youtube_id  TEXT NOT NULL,
+            published   INTEGER NOT NULL DEFAULT 1,
+            sort_order  INTEGER NOT NULL DEFAULT 0,
+            created_at  TEXT NOT NULL DEFAULT (datetime(\'now\', \'localtime\'))
+        )',
         'CREATE INDEX IF NOT EXISTS idx_posts_published ON posts(status, published_at DESC)',
         'CREATE INDEX IF NOT EXISTS idx_attempts_ip ON login_attempts(ip, attempted_at)',
     ];

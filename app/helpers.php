@@ -122,3 +122,21 @@ function excerpt(string $text, int $length = 180): string
     }
     return mb_substr($text, 0, mb_strrpos(mb_substr($text, 0, $length), ' ') ?: $length) . '…';
 }
+
+function youtube_id(string $url): string
+{
+    $url = trim($url);
+    $patterns = [
+        '#youtu\.be/([A-Za-z0-9_-]{6,20})#',
+        '#youtube\.com/(?:watch\?v=|shorts/|embed/|live/)([A-Za-z0-9_-]{6,20})#',
+    ];
+    foreach ($patterns as $pattern) {
+        if (preg_match($pattern, $url, $m) === 1) {
+            return $m[1];
+        }
+    }
+    if (preg_match('/^[A-Za-z0-9_-]{6,20}$/', $url) === 1) {
+        return $url;
+    }
+    return '';
+}

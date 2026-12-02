@@ -1,6 +1,39 @@
 (function () {
   'use strict';
 
+  /* Tela de carregamento animada */
+  var preloader = document.getElementById('preloader');
+  if (preloader) {
+    var hidePreloader = function () {
+      preloader.classList.add('done');
+      window.setTimeout(function () {
+        if (preloader.parentNode) { preloader.parentNode.removeChild(preloader); }
+      }, 600);
+    };
+    if (document.readyState === 'complete') {
+      window.setTimeout(hidePreloader, 400);
+    } else {
+      window.addEventListener('load', function () { window.setTimeout(hidePreloader, 400); });
+      window.setTimeout(hidePreloader, 3000);
+    }
+  }
+
+  /* Vídeos: clicar na capa troca pelo player incorporado */
+  document.querySelectorAll('.video-card[data-youtube]').forEach(function (card) {
+    var id = card.getAttribute('data-youtube');
+    var thumb = card.querySelector('.video-thumb');
+    if (!thumb || !id) { return; }
+    thumb.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      iframe.title = 'Vídeo';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.classList.add('video-iframe');
+      thumb.replaceWith(iframe);
+    });
+  });
+
   /* Menu mobile */
   var toggle = document.getElementById('navToggle');
   var nav = document.getElementById('siteNav');

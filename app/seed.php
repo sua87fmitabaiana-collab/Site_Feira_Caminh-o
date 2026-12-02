@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 function expected_schema_tables(): array
 {
-    return ['settings', 'users', 'posts', 'gallery', 'program_days', 'program_items', 'exhibitors', 'messages', 'login_attempts'];
+    return ['settings', 'users', 'posts', 'gallery', 'program_days', 'program_items', 'exhibitors', 'messages', 'login_attempts', 'videos'];
 }
 
 function missing_schema_tables(PDO $db): array
@@ -16,13 +16,45 @@ function missing_schema_tables(PDO $db): array
     return array_values(array_diff($expected, $existing));
 }
 
+function migrate_user_columns(PDO $db): void
+{
+    $cols = $db->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('name', $cols, true)) {
+        $db->exec("ALTER TABLE users ADD COLUMN name TEXT NOT NULL DEFAULT ''");
+    }
+    if (!in_array('role', $cols, true)) {
+        $db->exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'admin'");
+    }
+}
+
+/* Textos extras editáveis pelo painel — inseridos também em instalações antigas. */
+function seed_default_settings(PDO $db): void
+{
+    $defaults = [
+        'hero_title'          => 'A Capital Nacional do Caminhão',
+        'hero_title_accent'   => 'parada é aqui',
+        'kicker_noticias'     => 'Fique por dentro',
+        'kicker_feira'        => 'Tradição desde 1968',
+        'kicker_programacao'  => '08 dias de festa',
+        'kicker_galeria'      => 'Momentos que ficam',
+        'logo_url'            => '',
+        'videos_heading'      => 'Vídeos e entrevistas',
+        'videos_subheading'   => 'Entrevistas, coberturas e bastidores da feira',
+    ];
+    $ins = $db->prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (:key, :value)');
+    foreach ($defaults as $key => $value) {
+        $ins->execute([':key' => $key, ':value' => $value]);
+    }
+}
+
 function seed_database(PDO $db): void
 {
     db_schema($db);
+    migrate_user_columns($db);
 
     /* Administrador provisório (senha gerada pelo install/seed_check). */
     if ((int) $db->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) {
-        $db->exec("INSERT INTO users (username, password_hash) VALUES ('admin', 'PENDING')");
+        $db->exec("INSERT INTO users (username, password_hash, name, role) VALUES ('admin', 'PENDING', 'Administrador', 'admin')");
     }
 
     /* ----- Configurações ----- */
@@ -166,4 +198,6 @@ function seed_database(PDO $db): void
             ]);
         }
     }
+
+    seed_default_settings($db);
 }

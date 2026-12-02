@@ -27,7 +27,7 @@ require __DIR__ . '/app/partials/header.php';
     <div class="container hero-grid">
       <div class="hero-text reveal">
         <p class="hero-kicker"><?= e(setting('edition')) ?></p>
-        <h1>A Capital Nacional do Caminhão <span class="accent-gold">parada é aqui</span></h1>
+        <h1><?= e(setting('hero_title')) ?> <span class="accent-gold"><?= e(setting('hero_title_accent')) ?></span></h1>
         <p class="hero-dates">
           <strong><?= e(setting('event_dates')) ?></strong><br>
           <?= e(setting('fair_dates')) ?>
@@ -80,7 +80,7 @@ require __DIR__ . '/app/partials/header.php';
 <section class="section container">
   <div class="section-head reveal">
     <img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
-    <p class="kicker">Fique por dentro</p>
+    <p class="kicker"><?= e(setting('kicker_noticias')) ?></p>
     <h2>Últimas <span class="accent">notícias</span></h2>
     <a class="link-more" href="<?= e(url('noticias.php')) ?>">Ver todas →</a>
   </div>
@@ -109,7 +109,7 @@ require __DIR__ . '/app/partials/header.php';
   <div class="container">
     <div class="section-head reveal">
       <img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
-      <p class="kicker">Tradição desde 1968</p>
+      <p class="kicker"><?= e(setting('kicker_feira')) ?></p>
       <h2>A <span class="accent">feira</span></h2>
     </div>
     <div class="about-grid">
@@ -133,7 +133,7 @@ require __DIR__ . '/app/partials/header.php';
 <section class="section container">
   <div class="section-head reveal">
     <img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
-    <p class="kicker">08 dias de festa</p>
+    <p class="kicker"><?= e(setting('kicker_programacao')) ?></p>
     <h2>Programação <span class="accent">por dia</span></h2>
     <a class="link-more" href="<?= e(url('programacao.php')) ?>">Programação completa →</a>
   </div>
@@ -158,7 +158,7 @@ require __DIR__ . '/app/partials/header.php';
   <div class="container">
     <div class="section-head reveal">
       <img class="ornament-divider" src="<?= e(url('assets/img/ornament.png')) ?>" alt="" aria-hidden="true">
-      <p class="kicker">Momentos que ficam</p>
+      <p class="kicker"><?= e(setting('kicker_galeria')) ?></p>
       <h2>Galeria <span class="accent-gold">da feira</span></h2>
       <a class="link-more" href="<?= e(url('galeria.php')) ?>">Ver galeria completa →</a>
     </div>
@@ -175,5 +175,7 @@ require __DIR__ . '/app/partials/header.php';
   </div>
 </section>
 <?php endif; ?>
+
+<?php require __DIR__ . '/app/partials/lightbox.php'; ?>
 
 <?php require __DIR__ . '/app/partials/footer.php'; ?>
