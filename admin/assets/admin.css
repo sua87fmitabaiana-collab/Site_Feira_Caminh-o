@@ -1,0 +1,126 @@
+/* Painel administrativo — Feira do Caminhão de Itabaiana */
+
+.admin-body { background: var(--bg); }
+
+.admin-shell { display: flex; min-height: 100vh; }
+
+.admin-side {
+  width: 240px; flex: 0 0 240px; background: #101318; border-right: 1px solid var(--border);
+  padding: 1.2rem; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.admin-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.4rem; }
+.admin-brand strong { font-size: 1.1rem; }
+.admin-side nav { display: flex; flex-direction: column; gap: .2rem; }
+.admin-side nav a {
+  color: var(--text); padding: .6rem .8rem; border-radius: 10px; font-weight: 500;
+}
+.admin-side nav a:hover { background: var(--surface-2); text-decoration: none; }
+.admin-side nav a.active { background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(234,88,12,.12)); color: var(--accent); }
+.admin-side nav hr { border: none; border-top: 1px solid var(--border); margin: .8rem 0; }
+
+.admin-main { flex: 1; padding: 2rem 2.4rem 4rem; max-width: 1200px; }
+.admin-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.4rem 0 2rem; }
+.stat {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.2rem; text-align: center; color: var(--text);
+}
+.stat:hover { border-color: var(--accent); text-decoration: none; }
+.stat strong { display: block; font-size: 2rem; color: var(--accent); }
+.stat.attention { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(245,158,11,.35); }
+
+.admin-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: start; }
+.admin-cols > .panel:only-child, .admin-cols > section:only-child { grid-column: 1 / -1; }
+
+.panel {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; margin-bottom: 1.4rem;
+}
+
+.table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.table th {
+  text-align: left; color: var(--muted); font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .05em; padding: .5rem .6rem; border-bottom: 1px solid var(--border);
+}
+.table td { padding: .6rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table.wide td:first-child { max-width: 420px; }
+
+.btn.small { padding: .35rem .8rem; font-size: .82rem; }
+.btn.danger { background: rgba(248,113,113,.12); color: var(--err); border-color: rgba(248,113,113,.4); }
+.btn.danger:hover { background: rgba(248,113,113,.22); }
+.btn.full { width: 100%; }
+.btn[disabled] { opacity: .5; cursor: default; }
+
+.pill { background: rgba(154,161,173,.15); border-radius: 999px; padding: .15rem .7rem; font-size: .8rem; }
+.pill.ok { background: rgba(52,211,153,.15); color: var(--ok); }
+
+.admin-form label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: .9rem; }
+.admin-form input, .admin-form select, .admin-form textarea {
+  width: 100%; margin-top: .3rem; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; padding: .7rem .9rem; font: inherit;
+}
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus {
+  outline: 2px solid var(--accent); border-color: var(--accent);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end; }
+.current-cover img { border-radius: 8px; }
+.inline-form { display: flex; gap: .7rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.inline-form input {
+  flex: 1; min-width: 200px; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; font: inherit;
+}
+
+.actions { display: flex; gap: .5rem; align-items: center; }
+.actions form { display: inline; }
+
+.day-block { border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1rem; margin-bottom: 1rem; }
+.day-block-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.day-block-head h3 { margin: 0; color: var(--accent); font-size: 1rem; }
+.admin-schedule { list-style: none; padding: 0; margin: .6rem 0 0; }
+.admin-schedule li { display: flex; gap: .8rem; align-items: center; padding: .5rem 0; border-top: 1px dashed var(--border); }
+.admin-schedule .time {
+  flex: 0 0 60px; text-align: center; background: rgba(245,158,11,.1); color: var(--accent);
+  border-radius: 6px; font-weight: 700; font-size: .82rem; padding: .25rem .2rem;
+}
+.admin-schedule .grow { flex: 1; }
+
+.message.unread { border-color: var(--accent); }
+.message-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.message-subject { color: var(--muted); }
+.message-actions { display: flex; gap: .6rem; margin-top: .8rem; flex-wrap: wrap; }
+
+.photo-manager { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.photo-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; padding: .6rem; }
+.photo-tile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; margin-bottom: .5rem; }
+
+.checklist { padding-left: 1.2rem; color: var(--muted); }
+.checklist li { margin-bottom: .5rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.6rem 0; }
+.small { font-size: .82rem; }
+
+/* Login */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 2rem; }
+.login-box {
+  width: min(400px, 100%); background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2.2rem; text-align: center;
+}
+.login-box h1 { font-size: 1.4rem; margin-bottom: .2rem; }
+.login-box form { text-align: left; margin-top: 1.4rem; }
+.login-logo { margin: 0 auto .8rem; }
+.login-box label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: .9rem; text-align: left; }
+.login-box input {
+  width: 100%; margin-top: .3rem; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; padding: .7rem .9rem; font: inherit;
+}
+
+@media (max-width: 960px) {
+  .admin-shell { flex-direction: column; }
+  .admin-side { width: 100%; flex: none; height: auto; position: static; }
+  .admin-side nav { flex-direction: row; flex-wrap: wrap; }
+  .admin-main { padding: 1.4rem 1.2rem 3rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .admin-cols { grid-template-columns: 1fr; }
+  .photo-manager { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+}

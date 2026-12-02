@@ -1,0 +1,41 @@
+<?php
+/** @var string $page_title */
+/** @var string $active */
+$active = $active ?? '';
+$page_title = $page_title ?? '';
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><?= e($page_title !== '' ? $page_title . ' · ' : '') ?><?= e(setting('site_title')) ?></title>
+<meta name="description" content="<?= e(setting('edition')) ?> — <?= e(setting('event_dates')) ?>, em Itabaiana/SE. <?= e(setting('site_tagline')) ?>.">
+<link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>">
+<link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="<?= e(url('index.php')) ?>">
+      <img src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="46" height="46">
+      <span class="brand-text">
+        <strong><?= e(setting('site_title')) ?></strong>
+        <small><?= e(setting('site_tagline')) ?></small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="<?= e(url('index.php')) ?>" <?= $active === 'inicio' ? 'class="active"' : '' ?>>Início</a>
+      <a href="<?= e(url('programacao.php')) ?>" <?= $active === 'programacao' ? 'class="active"' : '' ?>>Programação</a>
+      <a href="<?= e(url('noticias.php')) ?>" <?= $active === 'noticias' ? 'class="active"' : '' ?>>Notícias</a>
+      <a href="<?= e(url('galeria.php')) ?>" <?= $active === 'galeria' ? 'class="active"' : '' ?>>Galeria</a>
+      <a href="<?= e(url('exposicao.php')) ?>" <?= $active === 'exposicao' ? 'class="active"' : '' ?>>Exposição</a>
+      <a href="<?= e(url('contato.php')) ?>" <?= $active === 'contato' ? 'class="active"' : '' ?>>Contato</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
