@@ -18,6 +18,7 @@ $page_title = $page_title ?? '';
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress"></div>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">

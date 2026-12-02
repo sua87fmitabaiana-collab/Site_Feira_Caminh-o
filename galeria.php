@@ -36,8 +36,13 @@ require __DIR__ . '/app/partials/header.php';
 
 <div class="lightbox-overlay" id="lightbox" hidden>
   <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">×</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
   <img src="" alt="" id="lightboxImg">
-  <p id="lightboxCaption"></p>
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="Próxima foto">›</button>
+  <div class="lightbox-bar">
+    <p id="lightboxCaption"></p>
+    <span class="lightbox-count" id="lightboxCount"></span>
+  </div>
 </div>
 
 <?php require __DIR__ . '/app/partials/footer.php'; ?>

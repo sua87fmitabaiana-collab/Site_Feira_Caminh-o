@@ -1,5 +1,6 @@
 </main>
 <footer class="site-footer">
+  <img class="footer-ornament" src="<?= e(url('assets/img/ornament.png')) ?>" alt="" aria-hidden="true">
   <div class="container footer-grid">
     <div class="footer-brand">
       <img class="footer-logo" src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="<?= e(setting('site_title')) ?>">

@@ -14,6 +14,10 @@ foreach ($stmt->fetchAll() as $item) {
 }
 $galleryCount = (int) db()->query('SELECT COUNT(*) FROM gallery')->fetchColumn();
 $galleryPreview = $galleryCount > 0 ? db()->query('SELECT * FROM gallery ORDER BY created_at DESC, id DESC LIMIT 6')->fetchAll() : [];
+$countdownYear = '';
+if (preg_match('/(\\d{4})/', setting('edition'), $m)) {
+    $countdownYear = $m[1];
+}
 
 require __DIR__ . '/app/partials/header.php';
 ?>
@@ -47,6 +51,23 @@ require __DIR__ . '/app/partials/header.php';
   </div>
 </div>
 
+<?php if ($countdownYear !== ''): ?>
+<section class="countdown" id="countdown" data-target="<?= e($countdownYear) ?>-06-06T00:00:00-03:00">
+  <div class="container countdown-grid">
+    <div class="cd-label">
+      <strong>Contagem regressiva</strong>
+      <span>Faltam apenas para a abertura da <?= e(setting('edition')) ?></span>
+    </div>
+    <div class="cd-cells">
+      <div class="cd-cell"><strong id="cdD">--</strong><span>dias</span></div>
+      <div class="cd-cell"><strong id="cdH">--</strong><span>horas</span></div>
+      <div class="cd-cell"><strong id="cdM">--</strong><span>min</span></div>
+      <div class="cd-cell"><strong id="cdS">--</strong><span>seg</span></div>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
 <section class="strip">
   <div class="container strip-grid reveal">
     <div><strong><span data-count="59">0</span>ª</strong><span>edição do evento</span></div>
@@ -58,6 +79,8 @@ require __DIR__ . '/app/partials/header.php';
 
 <section class="section container">
   <div class="section-head reveal">
+    <img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
+    <p class="kicker">Fique por dentro</p>
     <h2>Últimas <span class="accent">notícias</span></h2>
     <a class="link-more" href="<?= e(url('noticias.php')) ?>">Ver todas →</a>
   </div>
@@ -85,6 +108,8 @@ require __DIR__ . '/app/partials/header.php';
 <section class="section section-about">
   <div class="container">
     <div class="section-head reveal">
+      <img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
+      <p class="kicker">Tradição desde 1968</p>
       <h2>A <span class="accent">feira</span></h2>
     </div>
     <div class="about-grid">
@@ -107,6 +132,8 @@ require __DIR__ . '/app/partials/header.php';
 
 <section class="section container">
   <div class="section-head reveal">
+    <img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
+    <p class="kicker">08 dias de festa</p>
     <h2>Programação <span class="accent">por dia</span></h2>
     <a class="link-more" href="<?= e(url('programacao.php')) ?>">Programação completa →</a>
   </div>
@@ -130,7 +157,9 @@ require __DIR__ . '/app/partials/header.php';
 <section class="section section-gallery">
   <div class="container">
     <div class="section-head reveal">
-      <h2>Galeria <span class="accent">da feira</span></h2>
+      <img class="ornament-divider" src="<?= e(url('assets/img/ornament.png')) ?>" alt="" aria-hidden="true">
+      <p class="kicker">Momentos que ficam</p>
+      <h2>Galeria <span class="accent-gold">da feira</span></h2>
       <a class="link-more" href="<?= e(url('galeria.php')) ?>">Ver galeria completa →</a>
     </div>
     <div class="gallery-grid">

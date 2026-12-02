@@ -86,26 +86,91 @@
     });
   });
 
+  /* Barra de progresso de leitura */
+  var progress = document.getElementById('scrollProgress');
+  if (progress) {
+    function onProgress() {
+      var doc = document.documentElement;
+      var max = (doc.scrollHeight - window.innerHeight) || 1;
+      progress.style.width = Math.min(100, ((window.scrollY || window.pageYOffset) / max) * 100) + '%';
+    }
+    window.addEventListener('scroll', onProgress, { passive: true });
+    window.addEventListener('resize', onProgress);
+    onProgress();
+  }
+
+  /* Contagem regressiva para a feira */
+  var countdown = document.getElementById('countdown');
+  if (countdown && countdown.getAttribute('data-target')) {
+    var target = new Date(countdown.getAttribute('data-target')).getTime();
+    var cdD = document.getElementById('cdD');
+    var cdH = document.getElementById('cdH');
+    var cdM = document.getElementById('cdM');
+    var cdS = document.getElementById('cdS');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        countdown.hidden = true;
+        return;
+      }
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor(diff / 3600000) % 24;
+      var mins = Math.floor(diff / 60000) % 60;
+      var secs = Math.floor(diff / 1000) % 60;
+      if (cdD) { cdD.textContent = String(days); }
+      if (cdH) { cdH.textContent = pad(hours); }
+      if (cdM) { cdM.textContent = pad(mins); }
+      if (cdS) { cdS.textContent = pad(secs); }
+      setTimeout(tick, 1000);
+    }
+    tick();
+  }
+
   /* Lightbox da galeria */
   var lightbox = document.getElementById('lightbox');
   if (lightbox) {
     var lbImg = document.getElementById('lightboxImg');
     var lbCaption = document.getElementById('lightboxCaption');
-    var close = function () { lightbox.hidden = true; };
-    document.querySelectorAll('a.lightbox').forEach(function (link) {
+    var lbCount = document.getElementById('lightboxCount');
+    var links = Array.prototype.slice.call(document.querySelectorAll('a.lightbox'));
+    var current = 0;
+    function show(index) {
+      if (links.length === 0) { return; }
+      current = (index + links.length) % links.length;
+      var link = links[current];
+      lbImg.src = link.getAttribute('href');
+      lbImg.alt = link.getAttribute('data-caption') || '';
+      lbCaption.textContent = link.getAttribute('data-caption') || '';
+      if (lbCount) { lbCount.textContent = (current + 1) + ' / ' + links.length; }
+      var single = links.length < 2;
+      var prevBtn = document.getElementById('lightboxPrev');
+      var nextBtn = document.getElementById('lightboxNext');
+      if (prevBtn) { prevBtn.hidden = single; }
+      if (nextBtn) { nextBtn.hidden = single; }
+    }
+    var open = function (index) { show(index); lightbox.hidden = false; document.body.style.overflow = 'hidden'; };
+    var close = function () { lightbox.hidden = true; document.body.style.overflow = ''; };
+    links.forEach(function (link, index) {
       link.addEventListener('click', function (event) {
         event.preventDefault();
-        lbImg.src = link.getAttribute('href');
-        lbCaption.textContent = link.getAttribute('data-caption') || '';
-        lightbox.hidden = false;
+        open(index);
       });
     });
-    document.getElementById('lightboxClose').addEventListener('click', close);
+    var closeBtn = document.getElementById('lightboxClose');
+    if (closeBtn) { closeBtn.addEventListener('click', close); }
+    var prevBtn2 = document.getElementById('lightboxPrev');
+    var nextBtn2 = document.getElementById('lightboxNext');
+    if (prevBtn2) { prevBtn2.addEventListener('click', function () { show(current - 1); }); }
+    if (nextBtn2) { nextBtn2.addEventListener('click', function () { show(current + 1); }); }
     lightbox.addEventListener('click', function (event) {
       if (event.target === lightbox) { close(); }
     });
     document.addEventListener('keydown', function (event) {
+      if (lightbox.hidden) { return; }
       if (event.key === 'Escape') { close(); }
+      if (event.key === 'ArrowLeft') { show(current - 1); }
+      if (event.key === 'ArrowRight') { show(current + 1); }
     });
   }
 })();
