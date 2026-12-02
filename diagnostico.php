@@ -9,6 +9,13 @@ require_once __DIR__ . '/app/bootstrap.php';
 require_once __DIR__ . '/app/seed_check.php';
 header('Content-Type: text/html; charset=UTF-8');
 
+$repairError = null;
+try {
+    ensure_installed();
+} catch (Throwable $repairException) {
+    $repairError = $repairException->getMessage();
+}
+
 function check(bool $ok, string $label, string $detail = ''): string
 {
     $icon = $ok ? '✅' : '❌';
@@ -16,6 +23,8 @@ function check(bool $ok, string $label, string $detail = ''): string
 }
 
 $rows = [];
+
+$rows[] = check($repairError === null, 'Reparo/instalação do banco', $repairError === null ? 'executado com sucesso' : 'FALHOU: ' . $repairError);
 
 $rows[] = check(PHP_VERSION_ID >= 80000, 'Versão do PHP', PHP_VERSION . (PHP_VERSION_ID >= 80000 ? ' (ok)' : ' — o site precisa de PHP 8.0+'));
 
