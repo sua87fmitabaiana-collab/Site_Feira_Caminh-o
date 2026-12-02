@@ -12,7 +12,10 @@ $admin_body_class = $admin_body_class ?? '';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($admin_title) ?> · Painel · <?= e(setting('site_title')) ?></title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>">
+<link rel="icon" type="image/png" href="<?= e(url('assets/img/logo-feira.png')) ?>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 <link rel="stylesheet" href="<?= e(url('admin/assets/admin.css')) ?>">
 </head>
@@ -21,8 +24,8 @@ $admin_body_class = $admin_body_class ?? '';
 <div class="admin-shell">
   <aside class="admin-side">
     <div class="admin-brand">
-      <img src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="38" height="38">
-      <strong>Painel</strong>
+      <img src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="" height="38">
+      <strong>Painel · Feira do Caminhão</strong>
     </div>
     <nav>
       <a href="<?= e(url('admin/index.php')) ?>" <?= $active === 'dashboard' ? 'class="active"' : '' ?>>📊 Visão geral</a>

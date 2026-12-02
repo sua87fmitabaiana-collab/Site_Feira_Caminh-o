@@ -19,31 +19,46 @@ require __DIR__ . '/app/partials/header.php';
 ?>
 
 <section class="hero">
-  <div class="hero-overlay container">
-    <p class="hero-kicker"><?= e(setting('edition')) ?></p>
-    <h1>A maior festa do transporte do Brasil é <span class="accent">em Itabaiana</span></h1>
-    <p class="hero-dates">
-      <strong><?= e(setting('event_dates')) ?></strong> · <?= e(setting('fair_dates')) ?>
-    </p>
-    <div class="hero-actions">
-      <a class="btn primary" href="<?= e(url('programacao.php')) ?>">Ver programação</a>
-      <a class="btn ghost" href="<?= e(url('noticias.php')) ?>">Últimas notícias</a>
+  <div class="hero-overlay">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <p class="hero-kicker"><?= e(setting('edition')) ?></p>
+        <h1>A Capital Nacional do Caminhão <span class="accent-gold">parada é aqui</span></h1>
+        <p class="hero-dates">
+          <strong><?= e(setting('event_dates')) ?></strong><br>
+          <?= e(setting('fair_dates')) ?>
+        </p>
+        <div class="hero-actions">
+          <a class="btn gold" href="<?= e(url('programacao.php')) ?>">Ver programação</a>
+          <a class="btn ghost-light" href="<?= e(url('noticias.php')) ?>">Últimas notícias</a>
+        </div>
+      </div>
+      <div class="hero-logo reveal delay-2">
+        <img src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="Logo oficial da Feira do Caminhão de Itabaiana">
+      </div>
     </div>
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Gusttavo Lima</span><i>★</i><span>Wesley Safadão</span><i>★</i><span>Nattan</span><i>★</i><span>Zé Vaqueiro</span><i>★</i><span>Natanzinho Lima</span><i>★</i><span>Henry Freitas</span><i>★</i><span>Thiago Brado</span><i>★</i><span>Festival de Quadrilhas</span><i>★</i><span>Carreata Mirim</span><i>★</i>
+    <span>Gusttavo Lima</span><i>★</i><span>Wesley Safadão</span><i>★</i><span>Nattan</span><i>★</i><span>Zé Vaqueiro</span><i>★</i><span>Natanzinho Lima</span><i>★</i><span>Henry Freitas</span><i>★</i><span>Thiago Brado</span><i>★</i><span>Festival de Quadrilhas</span><i>★</i><span>Carreata Mirim</span><i>★</i>
+  </div>
+</div>
+
 <section class="strip">
-  <div class="container strip-grid">
-    <div><strong>59ª</strong><span>edição do evento</span></div>
-    <div><strong>8 dias</strong><span>de programação</span></div>
-    <div><strong>10</strong><span>quadrilhas juninas</span></div>
-    <div><strong>Grátis</strong><span>todos os shows</span></div>
+  <div class="container strip-grid reveal">
+    <div><strong><span data-count="59">0</span>ª</strong><span>edição do evento</span></div>
+    <div><strong><span data-count="8">0</span></strong><span>dias de programação</span></div>
+    <div><strong><span data-count="10">0</span></strong><span>quadrilhas juninas</span></div>
+    <div><strong>100%</strong><span>gratuito para o público</span></div>
   </div>
 </section>
 
 <section class="section container">
-  <div class="section-head">
-    <h2>Últimas notícias</h2>
+  <div class="section-head reveal">
+    <h2>Últimas <span class="accent">notícias</span></h2>
     <a class="link-more" href="<?= e(url('noticias.php')) ?>">Ver todas →</a>
   </div>
   <div class="cards">
@@ -51,11 +66,11 @@ require __DIR__ . '/app/partials/header.php';
       <p class="muted">As notícias serão publicadas em breve. Acompanhe!</p>
     <?php endif; ?>
     <?php foreach ($latest as $post): ?>
-      <article class="card">
+      <article class="card reveal">
         <?php if ($post['cover'] !== ''): ?>
           <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><img class="card-cover" src="<?= e(url($post['cover'])) ?>" alt=""></a>
         <?php else: ?>
-          <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><div class="card-cover placeholder">🚛</div></a>
+          <a href="<?= e(url('noticia.php?id=' . (int) $post['id'])) ?>"><div class="card-cover placeholder"><img src="<?= e(url('assets/img/hero-feira.jpg')) ?>" alt=""></div></a>
         <?php endif; ?>
         <div class="card-body">
           <time><?= e(format_date($post['published_at'])) ?></time>
@@ -67,38 +82,38 @@ require __DIR__ . '/app/partials/header.php';
   </div>
 </section>
 
-<section class="section alt">
+<section class="section section-about">
   <div class="container">
-    <div class="section-head">
-      <h2>Sobre a feira</h2>
+    <div class="section-head reveal">
+      <h2>A <span class="accent">feira</span></h2>
     </div>
     <div class="about-grid">
-      <div>
+      <div class="reveal">
         <?php foreach (explode("\n\n", setting('about_text')) as $paragraph): ?>
           <p><?= nl2br(e($paragraph)) ?></p>
         <?php endforeach; ?>
       </div>
-      <div class="about-side">
+      <aside class="about-side reveal delay-2">
         <h3>Onde e quando</h3>
         <p><strong><?= e(setting('edition')) ?></strong></p>
         <p><?= e(setting('event_dates')) ?></p>
         <p><?= e(setting('fair_dates')) ?></p>
         <p><?= e(setting('contact_address')) ?></p>
-        <a class="btn primary" href="<?= e(url('exposicao.php')) ?>">Quer expor sua empresa?</a>
-      </div>
+        <a class="btn primary full" href="<?= e(url('exposicao.php')) ?>">Quer expor sua empresa?</a>
+      </aside>
     </div>
   </div>
 </section>
 
 <section class="section container">
-  <div class="section-head">
-    <h2>Programação</h2>
+  <div class="section-head reveal">
+    <h2>Programação <span class="accent">por dia</span></h2>
     <a class="link-more" href="<?= e(url('programacao.php')) ?>">Programação completa →</a>
   </div>
   <div class="days-grid">
     <?php foreach ($days as $day): ?>
       <?php $dayItems = $itemsByDay[(int) $day['id']] ?? []; ?>
-      <div class="day-card">
+      <div class="day-card reveal">
         <h3><?= e($day['label']) ?></h3>
         <ul>
           <?php foreach (array_slice($dayItems, 0, 3) as $item): ?>
@@ -112,16 +127,18 @@ require __DIR__ . '/app/partials/header.php';
 </section>
 
 <?php if ($galleryPreview !== []): ?>
-<section class="section alt">
+<section class="section section-gallery">
   <div class="container">
-    <div class="section-head">
-      <h2>Galeria</h2>
+    <div class="section-head reveal">
+      <h2>Galeria <span class="accent">da feira</span></h2>
       <a class="link-more" href="<?= e(url('galeria.php')) ?>">Ver galeria completa →</a>
     </div>
     <div class="gallery-grid">
       <?php foreach ($galleryPreview as $photo): ?>
-        <figure class="photo">
-          <img src="<?= e(url($photo['filename'])) ?>" alt="<?= e($photo['caption']) ?>" loading="lazy">
+        <figure class="photo reveal">
+          <a href="<?= e(url($photo['filename'])) ?>" class="lightbox" data-caption="<?= e($photo['caption']) ?>">
+            <img src="<?= e(url($photo['filename'])) ?>" alt="<?= e($photo['caption']) ?>" loading="lazy">
+          </a>
           <?php if ($photo['caption'] !== ''): ?><figcaption><?= e($photo['caption']) ?></figcaption><?php endif; ?>
         </figure>
       <?php endforeach; ?>

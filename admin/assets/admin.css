@@ -15,7 +15,7 @@
   color: var(--text); padding: .6rem .8rem; border-radius: 10px; font-weight: 500;
 }
 .admin-side nav a:hover { background: var(--surface-2); text-decoration: none; }
-.admin-side nav a.active { background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(234,88,12,.12)); color: var(--accent); }
+.admin-side nav a.active { background: linear-gradient(135deg, rgba(14,138,74,.18), rgba(10,110,59,.12)); color: var(--accent); }
 .admin-side nav hr { border: none; border-top: 1px solid var(--border); margin: .8rem 0; }
 
 .admin-main { flex: 1; padding: 2rem 2.4rem 4rem; max-width: 1200px; }
@@ -28,7 +28,7 @@
 }
 .stat:hover { border-color: var(--accent); text-decoration: none; }
 .stat strong { display: block; font-size: 2rem; color: var(--accent); }
-.stat.attention { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(245,158,11,.35); }
+.stat.attention { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(14,138,74,.35); }
 
 .admin-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: start; }
 .admin-cols > .panel:only-child, .admin-cols > section:only-child { grid-column: 1 / -1; }
@@ -80,7 +80,7 @@
 .admin-schedule { list-style: none; padding: 0; margin: .6rem 0 0; }
 .admin-schedule li { display: flex; gap: .8rem; align-items: center; padding: .5rem 0; border-top: 1px dashed var(--border); }
 .admin-schedule .time {
-  flex: 0 0 60px; text-align: center; background: rgba(245,158,11,.1); color: var(--accent);
+  flex: 0 0 60px; text-align: center; background: rgba(14,138,74,.1); color: var(--accent);
   border-radius: 6px; font-weight: 700; font-size: .82rem; padding: .25rem .2rem;
 }
 .admin-schedule .grow { flex: 1; }

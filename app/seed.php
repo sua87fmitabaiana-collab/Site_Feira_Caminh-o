@@ -115,6 +115,15 @@ function seed_database(PDO $db): void
         }
     }
 
+    /* ----- Galeria inicial (foto real do evento) ----- */
+    if ((int) $db->query('SELECT COUNT(*) FROM gallery')->fetchColumn() === 0) {
+        $insPhoto = $db->prepare('INSERT INTO gallery (filename, caption) VALUES (:filename, :caption)');
+        $insPhoto->execute([
+            ':filename' => 'assets/img/fotos/feira-2026-aerea.jpg',
+            ':caption' => 'Vista aérea da Feira do Caminhão na Arena Peixoto',
+        ]);
+    }
+
     /* ----- Notícias iniciais (com fontes oficiais) ----- */
     if ((int) $db->query('SELECT COUNT(*) FROM posts')->fetchColumn() === 0) {
         $posts = [

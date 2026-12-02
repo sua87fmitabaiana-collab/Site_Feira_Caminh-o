@@ -23,7 +23,7 @@ require __DIR__ . '/inc/header.php';
 ?>
 
 <div class="login-box">
-  <img src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="56" height="56" class="login-logo">
+  <img src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="Logo da Feira do Caminhão" class="login-logo">
   <h1>Painel administrativo</h1>
   <p class="muted"><?= e(setting('site_title')) ?></p>
   <?= flash_render() ?>

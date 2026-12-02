@@ -1,8 +1,8 @@
 </main>
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div>
-      <h3><?= e(setting('site_title')) ?></h3>
+    <div class="footer-brand">
+      <img class="footer-logo" src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="<?= e(setting('site_title')) ?>">
       <p><?= e(setting('footer_note')) ?></p>
       <p class="muted"><?= e(setting('edition')) ?> · <?= e(setting('event_dates')) ?></p>
     </div>
@@ -13,6 +13,7 @@
         <li><a href="<?= e(url('noticias.php')) ?>">Notícias</a></li>
         <li><a href="<?= e(url('galeria.php')) ?>">Galeria de fotos</a></li>
         <li><a href="<?= e(url('exposicao.php')) ?>">Exposição</a></li>
+        <li><a href="<?= e(url('contato.php')) ?>">Contato</a></li>
       </ul>
     </div>
     <div>
@@ -22,7 +23,7 @@
         <li><?= e(setting('contact_phone')) ?></li>
         <li><a href="mailto:<?= e(setting('contact_email')) ?>"><?= e(setting('contact_email')) ?></a></li>
         <?php $wa = setting('contact_whatsapp'); if ($wa !== ''): ?>
-        <li><a href="https://wa.me/<?= e(preg_replace('/\D/', '', $wa) ?? '') ?>" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://wa.me/<?= e(preg_replace('/\D/', '', $wa) ?? '') ?>" rel="noopener">WhatsApp oficial</a></li>
         <?php endif; ?>
       </ul>
     </div>
@@ -41,13 +42,19 @@
         <?php if (setting('facebook_url') === '' && setting('instagram_url') === '' && setting('youtube_url') === ''): ?>
         <li class="muted">Configure as redes no painel.</li>
         <?php endif; ?>
+        <li class="admin-link"><a href="<?= e(url('admin/login.php')) ?>">Área administrativa</a></li>
       </ul>
+      <div class="realizacao">
+        <img src="<?= e(url('assets/img/prefeitura.png')) ?>" alt="Prefeitura de Itabaiana">
+        <small>Realização: Prefeitura Municipal de Itabaiana</small>
+      </div>
     </div>
   </div>
   <div class="container footer-bottom">
     <p>© <?= date('Y') ?> <?= e(setting('site_title')) ?> — Todos os direitos reservados.</p>
   </div>
 </footer>
+<button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
 <script src="<?= e(url('assets/js/main.js')) ?>"></script>
 </body>
 </html>

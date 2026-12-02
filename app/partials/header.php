@@ -11,19 +11,18 @@ $page_title = $page_title ?? '';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($page_title !== '' ? $page_title . ' · ' : '') ?><?= e(setting('site_title')) ?></title>
 <meta name="description" content="<?= e(setting('edition')) ?> — <?= e(setting('event_dates')) ?>, em Itabaiana/SE. <?= e(setting('site_tagline')) ?>.">
-<link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>">
+<link rel="icon" type="image/png" href="<?= e(url('assets/img/logo-feira.png')) ?>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a class="brand" href="<?= e(url('index.php')) ?>">
-      <img src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="46" height="46">
-      <span class="brand-text">
-        <strong><?= e(setting('site_title')) ?></strong>
-        <small><?= e(setting('site_tagline')) ?></small>
-      </span>
+      <img class="brand-logo" src="<?= e(url('assets/img/logo-feira.png')) ?>" alt="<?= e(setting('site_title')) ?>">
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -35,6 +34,7 @@ $page_title = $page_title ?? '';
       <a href="<?= e(url('galeria.php')) ?>" <?= $active === 'galeria' ? 'class="active"' : '' ?>>Galeria</a>
       <a href="<?= e(url('exposicao.php')) ?>" <?= $active === 'exposicao' ? 'class="active"' : '' ?>>Exposição</a>
       <a href="<?= e(url('contato.php')) ?>" <?= $active === 'contato' ? 'class="active"' : '' ?>>Contato</a>
+      <a class="nav-cta" href="<?= e(url('exposicao.php')) ?>">Seja um expositor</a>
     </nav>
   </div>
 </header>
