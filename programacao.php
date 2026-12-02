@@ -23,6 +23,7 @@ require __DIR__ . '/app/partials/header.php';
 </section>
 
 <section class="section container">
+<img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
   <?php if ($days === []): ?>
     <p class="muted">A programação será publicada em breve.</p>
   <?php else: ?>

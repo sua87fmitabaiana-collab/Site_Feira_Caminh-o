@@ -44,12 +44,16 @@ require __DIR__ . '/app/partials/header.php';
   </div>
 </section>
 
+<?php if (setting('marquee_enabled') === '1' && trim(setting('marquee_items')) !== ''): ?>
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Gusttavo Lima</span><i>★</i><span>Wesley Safadão</span><i>★</i><span>Nattan</span><i>★</i><span>Zé Vaqueiro</span><i>★</i><span>Natanzinho Lima</span><i>★</i><span>Henry Freitas</span><i>★</i><span>Thiago Brado</span><i>★</i><span>Festival de Quadrilhas</span><i>★</i><span>Carreata Mirim</span><i>★</i>
-    <span>Gusttavo Lima</span><i>★</i><span>Wesley Safadão</span><i>★</i><span>Nattan</span><i>★</i><span>Zé Vaqueiro</span><i>★</i><span>Natanzinho Lima</span><i>★</i><span>Henry Freitas</span><i>★</i><span>Thiago Brado</span><i>★</i><span>Festival de Quadrilhas</span><i>★</i><span>Carreata Mirim</span><i>★</i>
+    <?php $marqueeSet = array_filter(array_map('trim', explode("\n", setting('marquee_items'))));
+    for ($pass = 0; $pass < 2; $pass++): foreach ($marqueeSet as $item): ?>
+    <span><?= e($item) ?></span><i>★</i>
+    <?php endforeach; endfor; ?>
   </div>
 </div>
+<?php endif; ?>
 
 <?php if ($countdownYear !== ''): ?>
 <section class="countdown" id="countdown" data-target="<?= e($countdownYear) ?>-06-06T00:00:00-03:00">
@@ -68,14 +72,29 @@ require __DIR__ . '/app/partials/header.php';
 </section>
 <?php endif; ?>
 
-<section class="strip">
-  <div class="container strip-grid reveal">
-    <div><strong><span data-count="59">0</span>ª</strong><span>edição do evento</span></div>
-    <div><strong><span data-count="8">0</span></strong><span>dias de programação</span></div>
-    <div><strong><span data-count="10">0</span></strong><span>quadrilhas juninas</span></div>
-    <div><strong>100%</strong><span>gratuito para o público</span></div>
+<?php if (setting('strip_enabled') === '1' && trim(setting('strip_items')) !== ''):
+    $stripLines = array_values(array_filter(array_map('trim', explode("\n", setting('strip_items')))));
+?>
+<section class="strip reveal">
+  <svg class="strip-truck" viewBox="0 0 124 54" aria-hidden="true">
+    <rect x="4" y="4" width="68" height="30" rx="4"/>
+    <path d="M76 16h17l13 13v5H76z"/>
+    <circle cx="26" cy="44" r="7"/><circle cx="46" cy="44" r="7"/><circle cx="98" cy="44" r="7"/>
+  </svg>
+  <div class="container strip-grid">
+    <?php foreach ($stripLines as $i => $line):
+        [$num, $label] = array_pad(explode('|', $line, 2), 2, '');
+        $num = trim($num); $label = trim($label);
+        preg_match('/^(\d+)(.*)$/u', $num, $m);
+    ?>
+    <div class="strip-item" style="--i: <?= $i ?>">
+      <strong><?php if ($m !== []): ?><span data-count="<?= (int) $m[1] ?>">0</span><?= e($m[2]) ?><?php else: ?><?= e($num) ?><?php endif; ?></strong>
+      <span><?= e($label) ?></span>
+    </div>
+    <?php endforeach; ?>
   </div>
 </section>
+<?php endif; ?>
 
 <section class="section container">
   <div class="section-head reveal">

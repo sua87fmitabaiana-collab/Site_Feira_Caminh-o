@@ -661,3 +661,117 @@ p { margin: 0 0 1em; }
 .image-fields { flex: 1; }
 .image-fields h3 { margin: 0 0 .15rem; font-size: .98rem; color: var(--navy); }
 .image-fields form { margin-top: .6rem; }
+
+/* ============================================================
+   Faixa de números v2 + rodapé v2 + transições v2
+   ============================================================ */
+
+/* ---------- Faixa fina com caminhão revelador ---------- */
+.strip {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: var(--navy-3); padding: .55rem 0;
+}
+.strip-truck {
+  position: absolute; left: 0; top: 50%; width: 84px; height: auto;
+  transform: translate(-120px, -50%); opacity: 0; z-index: 2;
+}
+.strip.visible .strip-truck { animation: truckSweep 1.9s cubic-bezier(.55, .1, .3, 1) forwards; }
+@keyframes truckSweep {
+  0%   { transform: translate(-120px, -50%) rotate(-1deg); opacity: 0; }
+  12%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translate(calc(100vw + 140px), -50%) rotate(0deg); opacity: 0; }
+}
+.strip-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+  padding: .15rem 0; text-align: center;
+}
+.strip-item { opacity: 0; transform: translateX(-16px); }
+.strip.visible .strip-item { animation: stripItemIn .45s ease forwards; animation-delay: calc(.75s + var(--i) * .28s); }
+@keyframes stripItemIn { to { opacity: 1; transform: none; } }
+.strip-item strong { display: block; font-size: 1.55rem; font-weight: 900; line-height: 1.15; }
+.strip-item > span { font-size: .82rem; font-weight: 700; opacity: .85; }
+
+/* ---------- Rodapé v2 ---------- */
+.site-footer { position: relative; overflow: hidden; }
+.footer-bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: .16; pointer-events: none;
+}
+.footer-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(6, 32, 56, .55), rgba(6, 32, 56, .85));
+}
+.site-footer > .footer-ornament, .site-footer > .container, .site-footer > .footer-bottom { position: relative; z-index: 1; }
+.footer-grid { grid-template-columns: 1.3fr .9fr 1fr 1fr 1.4fr; gap: 2rem; }
+.footer-realizacao h4 { margin-bottom: 1rem; }
+.realizadores { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.realizadores li {
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  text-align: center; max-width: 150px;
+}
+.realizadores img {
+  height: 58px; width: auto; max-width: 130px;
+  background: #fff; border-radius: 9px; padding: .45rem .65rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+}
+.realizadores span, .realizadores a { font-size: .85rem; font-weight: 600; color: #e7eef6; line-height: 1.35; }
+.realizadores a:hover { color: var(--gold); }
+
+/* ---------- Transição entre páginas: caminhão + rede ---------- */
+.pl-network {
+  position: absolute; width: min(340px, 70vw); height: auto; opacity: .5;
+}
+.pl-network line {
+  stroke: rgba(242, 183, 5, .35); stroke-width: 1; stroke-dasharray: 5 7;
+  animation: netDash 3.2s linear infinite;
+}
+.pl-network circle { fill: rgba(242, 183, 5, .75); animation: netPulse 2.4s ease-in-out infinite; }
+.pl-network circle:nth-of-type(2n) { animation-delay: .6s; }
+.pl-network circle:nth-of-type(3n) { animation-delay: 1.2s; }
+@keyframes netDash { to { stroke-dashoffset: -48; } }
+@keyframes netPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.page-loader-box { position: relative; display: grid; place-items: center; padding: 2rem; }
+.pl-road { position: relative; width: min(300px, 64vw); height: 60px; overflow: hidden; }
+.pl-truck { position: absolute; top: 4px; left: 0; width: 92px; height: auto; animation: truckDrive 1.15s linear infinite; }
+.pl-truck rect, .pl-truck path { fill: none; stroke: #fff; stroke-width: 2.5; }
+.pl-truck circle { fill: var(--gold); stroke: #fff; stroke-width: 2; }
+@keyframes truckDrive {
+  from { transform: translateX(-110px) rotate(-.5deg); }
+  to   { transform: translateX(320px) rotate(.5deg); }
+}
+.pl-lane {
+  position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 18px, transparent 18px 34px);
+  animation: laneMove .5s linear infinite; opacity: .8;
+}
+@keyframes laneMove { to { background-position: 34px 0; } }
+.pl-text { color: #b9cadd; font-size: .84rem; letter-spacing: .1em; margin-top: .4rem; }
+
+/* ---------- Rede tech no carregamento inicial ---------- */
+.preloader { overflow: hidden; }
+.preloader-network {
+  position: absolute; width: min(560px, 90vw); height: auto; opacity: .55;
+  animation: netFloat 7s ease-in-out infinite;
+}
+.preloader-network line {
+  stroke: rgba(242, 183, 5, .3); stroke-width: 1; stroke-dasharray: 5 8;
+  animation: netDash 4s linear infinite;
+}
+.preloader-network circle { fill: rgba(242, 183, 5, .7); animation: netPulse 2.8s ease-in-out infinite; }
+.preloader-network circle:nth-of-type(2n) { animation-delay: .7s; }
+.preloader-network circle:nth-of-type(3n) { animation-delay: 1.4s; }
+@keyframes netFloat { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -12px); } }
+.preloader-network { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.pl-network { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .strip-item strong { font-size: 1.25rem; }
+  .pl-road { width: 240px; }
+}

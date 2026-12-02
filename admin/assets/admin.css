@@ -222,3 +222,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.6rem 0; }
 .video-admin-row { display: flex; align-items: center; gap: .8rem; }
 .video-admin-row img { border-radius: 6px; flex: 0 0 90px; }
 .current-logo img { height: 56px; width: auto; }
+
+/* ---------- Painéis de imagem e toggles ---------- */
+.check-line { display: flex !important; align-items: center; gap: .55rem; flex-direction: row !important; }
+.check-line input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--green); }
+.image-manage + hr + .image-manage { margin-top: 0; }

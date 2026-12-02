@@ -50,6 +50,7 @@ require __DIR__ . '/app/partials/header.php';
 </section>
 
 <section class="section container">
+<img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
   <div class="about-grid">
     <form class="contact-form" method="post" action="<?= e(url('contato.php')) ?>">
       <?= csrf_field() ?>

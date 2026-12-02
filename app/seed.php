@@ -40,8 +40,22 @@ function seed_default_settings(PDO $db): void
         'logo_url'            => '',
         'hero_bg_url'         => '',
         'prefeitura_logo_url' => '',
+        'footer_bg_url'       => '',
         'videos_heading'      => 'Vídeos e entrevistas',
         'videos_subheading'   => 'Entrevistas, coberturas e bastidores da feira',
+        'marquee_items'       => "Gusttavo Lima\nWesley Safadão\nNattan\nZé Vaqueiro\nNatanzinho Lima\nHenry Freitas\nThiago Brado\nFestival de Quadrilhas\nCarreata Mirim",
+        'marquee_enabled'     => '1',
+        'strip_items'         => "59|edição do evento\n8|dias de programação\n10|quadrilhas juninas\n100%|gratuito para o público",
+        'strip_enabled'       => '1',
+        'realizadores'        => "Prefeitura Municipal de Itabaiana | assets/img/prefeitura.png",
+        'nav_inicio'          => '1',
+        'nav_programacao'     => '1',
+        'nav_noticias'        => '1',
+        'nav_galeria'         => '1',
+        'nav_videos'          => '1',
+        'nav_exposicao'       => '1',
+        'nav_contato'         => '1',
+        'nav_cta'             => '1',
     ];
     $ins = $db->prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (:key, :value)');
     foreach ($defaults as $key => $value) {

@@ -34,6 +34,21 @@ $textSettings = [
 $textareaSettings = [
     'about_text'     => 'Sobre a feira (parágrafos separados por linha em branco)',
     'how_to_exhibit' => 'Como expor (parágrafos separados por linha em branco)',
+    'marquee_items'  => 'Letreiro de destaques (um por linha, rola animado na home)',
+    'strip_items'    => 'Faixa de números da home — formato: número | texto (um por linha)',
+    'realizadores'   => 'Realização — formato: Nome | caminho-da-logo | link (opcional), um por linha',
+];
+$toggleSettings = [
+    'nav_inicio'      => 'Início',
+    'nav_programacao' => 'Programação',
+    'nav_noticias'    => 'Notícias',
+    'nav_galeria'     => 'Galeria',
+    'nav_videos'      => 'Vídeos',
+    'nav_exposicao'   => 'Exposição',
+    'nav_contato'     => 'Contato',
+    'nav_cta'         => 'Botão "Seja um expositor"',
+    'marquee_enabled' => 'Letreiro animado (home)',
+    'strip_enabled'   => 'Faixa de números (home)',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -43,11 +58,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'salvar_config') {
         $upd = db()->prepare('INSERT INTO settings (key, value) VALUES (:key, :value)
                               ON CONFLICT(key) DO UPDATE SET value = :value');
-        foreach (array_merge(array_keys($textSettings), array_keys($textareaSettings)) as $key) {
+        $grupo = $_POST['grupo'] ?? 'geral';
+
+        $grupos = [
+            'geral'  => ['textos' => array_merge(array_keys($textSettings), array_diff(array_keys($textareaSettings), ['marquee_items', 'strip_items', 'realizadores'])), 'toggles' => []],
+            'faixas' => ['textos' => ['marquee_items', 'strip_items', 'realizadores'], 'toggles' => ['marquee_enabled', 'strip_enabled']],
+            'menu'   => ['textos' => [], 'toggles' => array_filter(array_keys($toggleSettings), fn ($k) => str_starts_with($k, 'nav_'))],
+        ];
+        $config = $grupos[$grupo] ?? $grupos['geral'];
+
+        foreach ($config['textos'] as $key) {
             $value = trim((string) ($_POST[$key] ?? ''));
             $upd->execute([':key' => $key, ':value' => mb_substr($value, 0, 5000)]);
         }
-        flash_set('ok', 'Configurações salvas.');
+        foreach ($config['toggles'] as $key) {
+            $upd->execute([':key' => $key, ':value' => isset($_POST[$key]) ? '1' : '0']);
+        }
+        $msg = ['geral' => 'Configurações salvas.', 'faixas' => 'Faixas e realização atualizadas.', 'menu' => 'Menu atualizado.'][$grupo] ?? 'Configurações salvas.';
+        flash_set('ok', $msg);
         redirect('admin/config.php');
     }
 
@@ -122,13 +150,14 @@ require __DIR__ . '/inc/header.php';
     $imagens = [
         'logo_url'            => ['titulo' => 'Logotipo da feira', 'descricao' => 'Usado no topo, rodapé, carregamento, painel e ícone da aba. PNG com fundo transparente fica melhor.', 'padrao' => 'assets/img/logo-feira.png'],
         'hero_bg_url'         => ['titulo' => 'Imagem de fundo da página inicial', 'descricao' => 'Foto grande atrás do título principal. Use uma foto na horizontal (1600×900 ou similar).', 'padrao' => 'assets/img/hero-feira.jpg'],
-        'prefeitura_logo_url' => ['titulo' => 'Selo de realização (rodapé)', 'descricao' => 'Brasão ou selo da Prefeitura exibido no rodapé.', 'padrao' => 'assets/img/prefeitura.png'],
+        'prefeitura_logo_url' => ['titulo' => 'Selo de realização (rodapé)', 'descricao' => 'Imagem usada quando um realizador da lista não tem logo própria.', 'padrao' => 'assets/img/prefeitura.png'],
+        'footer_bg_url'       => ['titulo' => 'Imagem de fundo do rodapé (overlay)', 'descricao' => 'Foto exibida suavemente atrás do rodapé. Deixe o padrão para rodapé liso.', 'padrao' => ''],
     ];
     foreach ($imagens as $campo => $info):
         $atual = setting($campo) !== '' ? setting($campo) : $info['padrao'];
     ?>
     <div class="image-manage">
-      <div class="image-preview"><img src="<?= e(url($atual)) ?>" alt=""></div>
+      <div class="image-preview"><?php if ($atual !== ''): ?><img src="<?= e(url($atual)) ?>" alt=""><?php else: ?><span class="muted small">Sem imagem</span><?php endif; ?></div>
       <div class="image-fields">
         <h3><?= e($info['titulo']) ?></h3>
         <p class="muted small"><?= e($info['descricao']) ?></p>
@@ -156,6 +185,7 @@ require __DIR__ . '/inc/header.php';
     <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>">
       <?= csrf_field() ?>
       <input type="hidden" name="acao" value="salvar_config">
+      <input type="hidden" name="grupo" value="geral">
       <?php foreach ($textSettings as $key => $label): ?>
         <label><?= e($label) ?>
           <input type="<?= str_contains($key, 'url') ? 'url' : 'text' ?>" name="<?= e($key) ?>" maxlength="300" value="<?= e(setting($key)) ?>">
@@ -167,6 +197,51 @@ require __DIR__ . '/inc/header.php';
         </label>
       <?php endforeach; ?>
       <button class="btn primary" type="submit">Salvar configurações</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Faixas animadas da home</h2>
+    <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>">
+      <?= csrf_field() ?>
+      <input type="hidden" name="acao" value="salvar_config">
+      <input type="hidden" name="grupo" value="faixas">
+      <label class="check-line">
+        <input type="checkbox" name="marquee_enabled" value="1" <?= setting('marquee_enabled') === '1' ? 'checked' : '' ?>>
+        Exibir o letreiro animado de destaques
+      </label>
+      <label><?= e($textareaSettings['marquee_items']) ?>
+        <textarea name="marquee_items" rows="5"><?= e(setting('marquee_items')) ?></textarea>
+      </label>
+      <label class="check-line">
+        <input type="checkbox" name="strip_enabled" value="1" <?= setting('strip_enabled') === '1' ? 'checked' : '' ?>>
+        Exibir a faixa de números com o caminhão
+      </label>
+      <label><?= e($textareaSettings['strip_items']) ?>
+        <textarea name="strip_items" rows="5"><?= e(setting('strip_items')) ?></textarea>
+      </label>
+      <label><?= e($textareaSettings['realizadores']) ?>
+        <textarea name="realizadores" rows="4"><?= e(setting('realizadores')) ?></textarea>
+      </label>
+      <button class="btn primary" type="submit">Salvar faixas e realização</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Menu do site</h2>
+    <p class="muted small">Escolha quais páginas aparecem no menu do topo e no rodapé. As páginas continuam existindo — apenas ficam fora do menu.</p>
+    <form class="admin-form" method="post" action="<?= e(url('admin/config.php')) ?>">
+      <?= csrf_field() ?>
+      <input type="hidden" name="acao" value="salvar_config">
+      <input type="hidden" name="grupo" value="menu">
+      <?php foreach ($toggleSettings as $key => $label): ?>
+      <?php if (!str_starts_with($key, 'nav_')) { continue; } ?>
+      <label class="check-line">
+        <input type="checkbox" name="<?= e($key) ?>" value="1" <?= setting($key) === '1' ? 'checked' : '' ?>>
+        <?= e($label) ?>
+      </label>
+      <?php endforeach; ?>
+      <button class="btn primary" type="submit">Salvar menu</button>
     </form>
   </section>
 

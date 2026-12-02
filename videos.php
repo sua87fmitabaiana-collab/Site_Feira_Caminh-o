@@ -18,6 +18,7 @@ require __DIR__ . '/app/partials/header.php';
 </section>
 
 <section class="section container">
+<img class="ornament-divider" src="<?= e(url('assets/img/ornament-navy.png')) ?>" alt="" aria-hidden="true">
   <?php if ($videos === []): ?>
     <p class="muted">Os vídeos serão publicados aqui. Envie pelo painel de administração.</p>
   <?php else: ?>

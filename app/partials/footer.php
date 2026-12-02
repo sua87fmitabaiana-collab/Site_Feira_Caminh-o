@@ -1,5 +1,6 @@
 </main>
 <footer class="site-footer">
+  <?php if (setting('footer_bg_url') !== ''): ?><div class="footer-bg" style="background-image:url('<?= e(url(setting('footer_bg_url'))) ?>')" aria-hidden="true"></div><?php endif; ?>
   <img class="footer-ornament" src="<?= e(url('assets/img/ornament.png')) ?>" alt="" aria-hidden="true">
   <div class="container footer-grid">
     <div class="footer-brand">
@@ -10,12 +11,19 @@
     <div>
       <h4>Navegação</h4>
       <ul>
-        <li><a href="<?= e(url('programacao.php')) ?>">Programação</a></li>
-        <li><a href="<?= e(url('noticias.php')) ?>">Notícias</a></li>
-        <li><a href="<?= e(url('galeria.php')) ?>">Galeria de fotos</a></li>
-        <li><a href="<?= e(url('videos.php')) ?>">Vídeos e entrevistas</a></li>
-        <li><a href="<?= e(url('exposicao.php')) ?>">Exposição</a></li>
-        <li><a href="<?= e(url('contato.php')) ?>">Contato</a></li>
+        <?php $footerNav = [
+            'nav_programacao' => ['programacao.php', 'Programação'],
+            'nav_noticias'    => ['noticias.php', 'Notícias'],
+            'nav_galeria'     => ['galeria.php', 'Galeria de fotos'],
+            'nav_videos'      => ['videos.php', 'Vídeos e entrevistas'],
+            'nav_exposicao'   => ['exposicao.php', 'Exposição'],
+            'nav_contato'     => ['contato.php', 'Contato'],
+        ]; ?>
+        <?php foreach ($footerNav as $key => [$href, $label]): ?>
+        <?php if (setting($key) === '1'): ?>
+        <li><a href="<?= e(url($href)) ?>"><?= e($label) ?></a></li>
+        <?php endif; ?>
+        <?php endforeach; ?>
       </ul>
     </div>
     <div>
@@ -46,10 +54,19 @@
         <?php endif; ?>
         <li class="admin-link"><a href="<?= e(url('admin/login.php')) ?>">Área administrativa</a></li>
       </ul>
-      <div class="realizacao">
-        <img src="<?= e(url(setting('prefeitura_logo_url') !== '' ? setting('prefeitura_logo_url') : 'assets/img/prefeitura.png')) ?>" alt="Prefeitura de Itabaiana">
-        <small>Realização: Prefeitura Municipal de Itabaiana</small>
-      </div>
+    </div>
+    <div class="footer-realizacao">
+      <h4>Realização</h4>
+      <ul class="realizadores">
+        <?php foreach (array_filter(array_map('trim', explode("\n", setting('realizadores')))) as $linha):
+            [$nome, $logoReal, $site] = array_pad(explode('|', $linha, 3), 3, '');
+            if ($nome === '') { continue; } ?>
+        <li>
+          <?php if (trim($logoReal) !== ''): ?><img src="<?= e(url(trim($logoReal))) ?>" alt=""><?php endif; ?>
+          <?php if (trim($site) !== ''): ?><a href="<?= e(trim($site)) ?>" rel="noopener" target="_blank"><?= e($nome) ?></a><?php else: ?><span><?= e($nome) ?></span><?php endif; ?>
+        </li>
+        <?php endforeach; ?>
+      </ul>
     </div>
   </div>
   <div class="container footer-bottom">
