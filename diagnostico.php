@@ -32,6 +32,8 @@ $rows[] = check($writableData, 'Pasta data/ gravável (banco de dados)', $writab
 $rows[] = check(is_dir(UPLOADS_DIR) && is_writable(UPLOADS_DIR), 'Pasta uploads/ gravável', is_writable(UPLOADS_DIR) ? 'ok — fotos podem ser enviadas' : 'SEM PERMISSÃO DE ESCRITA');
 
 $rows[] = check(db_installed(), 'Banco de dados criado', db_installed() ? 'ok — site já instalado' : 'ainda não instalado — acesse install.php');
+$faltandoTabelas = missing_schema_tables(db());
+$rows[] = check($faltandoTabelas === [], 'Estrutura do banco completa (todas as tabelas)', $faltandoTabelas === [] ? 'ok — 9 tabelas presentes' : 'FALTANDO: ' . implode(', ', $faltandoTabelas) . ' — abra qualquer página do site que o sistema repara sozinho');
 
 $rows[] = check(defined('BASE_URL'), 'URL base detectada', BASE_URL === '' ? 'raiz (http://localhost/)' : BASE_URL . ' — use ' . ($_SERVER['REQUEST_SCHEME'] ?? 'http') . '://localhost' . BASE_URL . '/');
 
